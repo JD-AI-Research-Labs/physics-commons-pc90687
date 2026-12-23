@@ -1,0 +1,2 @@
+Spin pairs and marked cases: 4096 6944
+Critical volume and barrier identities passed, dimensions 3 to 10
