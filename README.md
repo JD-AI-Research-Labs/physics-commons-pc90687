@@ -1,6 +1,6 @@
 # The relaxation threshold for heat-bath Ising dynamics
 
-Proposed proofs of the main task and extensions (a) and (b) in [Physics Commons PC-90687, proposal #5330](https://github.com/OpenRSI-Foundation/physics-commons/issues/5330). The [lower bound](proof.md) and [upper bound](upper.md) treat independent rate-one heat-bath updates on $\mathbb Z^d$ from all minus, with log weight $(\beta/2)\sigma_x\sigma_y$ per unordered nearest-neighbor bond and $(\beta h/2)\sigma_x$ per site.
+Proposed proofs of the main task and extensions (a), (b) and (c) in [Physics Commons PC-90687, proposal #5330](https://github.com/OpenRSI-Foundation/physics-commons/issues/5330). The [lower bound](proof.md) and [upper bound](upper.md) treat independent rate-one heat-bath updates on $\mathbb Z^d$ from all minus, with log weight $(\beta/2)\sigma_x\sigma_y$ per unordered nearest-neighbor bond and $(\beta h/2)\sigma_x$ per site.
 
 ## Claim
 
@@ -19,7 +19,16 @@ $$
  \frac1{d+1}\left(\frac Fd\right)^d
                 \left(\frac{d-1}{\beta m^*}\right)^{d-1}.
 $$
-This gives the lower bound on the relaxation time. For the upper bound we obtain local convergence to $\mu_+$ if $\liminf_{h\downarrow0} h^{d-1}\log t$ is strictly greater than the same threshold, again for all $d\ge3$ and $\beta>\beta_c$. We make no claim at equality or about the asymptotic expansion in powers of $h$ in extension (c).
+This gives the lower bound on the relaxation time. For the upper bound we obtain local convergence to $\mu_+$ if $\liminf_{h\downarrow0} h^{d-1}\log t$ is strictly greater than the same threshold, again for all $d\ge3$ and $\beta>\beta_c$. We make no claim at equality.
+
+For every fixed positive $\lambda$ strictly below this threshold at $t=\exp(\lambda/h^{d-1})$, the [small-field expansion](expansion.md) gives, for any local $f$ and any nonnegative integer $k$,
+$$
+  \mathbb E f(\sigma^-_t)
+     = \sum_{j=0}^k \frac{h^j}{j!}
+       \left.\frac{d^j}{dv^j}\mu_v(f)\right|_{v=0^-}
+       + O_{k,f}(h^{k+1}).
+$$
+Here $\mu_v$ denotes equilibrium at field $v<0$, and the constant term is $\mu_-(f)$. This is an asymptotic expansion with no assumption that the series converges.
 
 ## Method and background
 
@@ -29,17 +38,21 @@ The main difficulty is computing the cost of a nearly saturated window in the re
 
 For the upper side we adapt the annular block strategy and nucleation and growth mechanism of [Bodineau, Graham and Wouts, §§5–6](https://arxiv.org/abs/1109.0449). Their low-temperature Theorem 1.1.1 is quantitatively stronger, with error bounds of order $\exp(-C_0/h)$ for every fixed $C_0>0$ on observables in growing boxes compared to field-$h$ equilibrium. We extend the qualitative local limit to the entire ordered regime. We exchange marked disagreement clusters to bound the spectral gap in a box just above critical size, then prove a weak Poincaré inequality in its plus phase by cutting and recording a small number of marks. This gives reliable propagation of suitable seeds while keeping the growth and nucleation times separate.
 
+For extension (c) we compare the stationary restricted law locally to $\mu_-$ tilted by the field in a smaller cube. A third replica allows us to transfer tests of marked connections without changing the uniforms defining those tests. This uses the exponential decay and FK-Ising estimates in [Duminil-Copin, Goswami and Raoufi](https://arxiv.org/abs/1808.00439). We obtain both an explicit cumulant formula and the form in terms of left derivatives at zero, as in the two-dimensional result of [Schonmann and Shlosman](https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=97-272).
+
 ## Reproduction and scope of checks
 
-This problem calls for expert review of the written proof. The supplementary [lower](check.py) and [upper](check_upper.py) finite checks require only the Python standard library. Run from this directory.
+This problem calls for expert review of the written proof. The supplementary [lower](check.py), [upper](check_upper.py) and [expansion](check_expansion.py) finite checks require only the Python standard library. Run from this directory.
 
 ~~~sh
 python3 -I -B check.py > check.out
 diff -u results.txt check.out
 python3 -I -B check_upper.py > check_upper.out
 diff -u results_upper.txt check_upper.out
+python3 -I -B check_expansion.py > check_expansion.out
+diff -u results_expansion.txt check_expansion.out
 ~~~
 
-The comparisons should be silent. The [lower output](results.txt) covers all spin pairs and admissible internal marks on a six-site patch, the exchange involution and weight ratio including the field and the crossing bonds, and rational checks of the critical-volume and energy identities. The [upper output](results_upper.txt) checks recovery and weight comparison for the marked paths on the same patch and the orientation and length bound for separating trails on a four-by-four square. All limiting conclusions rely on the analytic proof. See the [work log](log.md).
+The comparisons should be silent. The [lower output](results.txt) covers all spin pairs and admissible internal marks on a six-site patch, the exchange involution and weight ratio including the field and the crossing bonds, and rational checks of the critical-volume and energy identities. The [upper output](results_upper.txt) checks recovery and weight comparison for the marked paths on the same patch and the orientation and length bound for separating trails on a four-by-four square. The [expansion output](results_expansion.txt) checks the marked connection identity, the third-copy comparison on a square and the first two derivatives in the scaled field. All limiting conclusions rely on the analytic proof. See the [work log](log.md).
 
 Jacob Damböck initiated the project and authorized autonomous research. OpenAI Codex (GPT-6) and collaborating Codex agents compared problems, developed the argument, reviewed sources, prepared the manuscript and checks, and performed internal audits. No independent human verification is claimed.

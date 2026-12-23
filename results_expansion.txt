@@ -1,0 +1,2 @@
+Pair covariances and third-sample comparisons: 6 13888
+First and second derivatives in beta*h/2: 87911956/4439690161 14686635119640/295820995117591
