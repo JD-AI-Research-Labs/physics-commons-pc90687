@@ -1,0 +1,2 @@
+Marked path steps, including steps with both deletions: 83976 3376
+Directed-interface colorings checked: 16384
