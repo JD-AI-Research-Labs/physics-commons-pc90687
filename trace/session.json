@@ -1,0 +1,934 @@
+{
+  "problem": "PC-90687",
+  "source": "Codex session excerpts",
+  "events": [
+    {
+      "time_utc": "2026-12-23T10:32:23.083Z",
+      "speaker": "user",
+      "event": "research prompt",
+      "text": "So nun kommt ein einmaliger Sonderauftrag - mache hier weiter mit der Forschung […]"
+    },
+    {
+      "time_utc": "2026-12-23T11:35:06.509Z",
+      "speaker": "user",
+      "event": "research prompt",
+      "text": "Für den Sonderlauf jetzt gerade ein Hinweis: du darfst, wenn du denkst es ist sinnvoll und möglich auch mehr als ein Problem gleichzeitig bearbeiten"
+    },
+    {
+      "time_utc": "2026-12-23T18:26:43.133Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1473",
+      "input": "text(await tools.web__run({open:[{ref_id:'https://openrsi.foundation/openrsi-physics/join.txt'}],response_length:'short'}))",
+      "returned_utc": "2026-12-23T18:26:44.603Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:26:53.230Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1475",
+      "input": "await eval(load('bhcmd'))(`cd /work/physics-special\npython3 -IB - <<'PY'\nimport json\nnums=(90687,90674,90684,90695)\nd=json.load(open(\"contributions-1744.json\"))\nprint(d.keys())\nfor k,v in d.items():\n if isinstance(v,dict):\n  for key,val in v.items():\n   if any(str(n) in str(val) for n in nums): print(k,key,str(val)[:2000])\nPY`)",
+      "returned_utc": "2026-12-23T18:26:53.502Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:26:57.848Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1476",
+      "input": "store(\"gbq90\",`async n=>{let a=await tools.mcp__codex_apps__github_search_issues({query:'\"PC-'+n+'\"',repository_full_name:'OpenRSI-Foundation/physics-commons'}); if(a.isError)text(a.content); else {store(\"gb90\"+n,a.structuredContent.issues);text(a.structuredContent.issues.map(x=>[x.display_url,x.title,x.body?.slice(0,320)]))}}`)\nfor(let n of [90687,90674,90684,90695])await eval(load(\"gbq90\"))(n)",
+      "returned_utc": "2026-12-23T18:27:01.839Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:27:06.334Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1477",
+      "input": "for(let n of [90687,90674,90684,90695]){let x=load(\"gb90\"+n);let y=x[x.length-1].body;text(y.slice(y.search(/(\\*\\*(Task|Question)|Milestone)/i),y.search(/Why it matters|source/i)>0?Math.max(y.search(/Why it matters|source/i),y.search(/(\\*\\*(Task|Question)|Milestone)/i)+2000):99999).slice(0,3200)); if(x.length>1)text(x[0].body.slice(0,1400))}",
+      "returned_utc": "2026-12-23T18:27:06.344Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:27:09.012Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1478",
+      "input": "text(load(\"gb9090687\")[0].body)",
+      "returned_utc": "2026-12-23T18:27:09.030Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:27:19.854Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1479",
+      "input": "text(await tools.web__run({find:[{ref_id:'https://arxiv.org/pdf/1109.0449',pattern:'Theorem 1.1.1'},{ref_id:'https://arxiv.org/pdf/1109.0449',pattern:'Theorem 3.3'}],response_length:\"short\"}))",
+      "returned_utc": "2026-12-23T18:27:21.290Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:27:55.130Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1481",
+      "input": "text(load(\"gb9090687\").length);await eval(load('bhcmd'))(`mktemp -d /work/ising87`)",
+      "returned_utc": "2026-12-23T18:27:55.152Z",
+      "output": "1\n/work/ising87"
+    },
+    {
+      "time_utc": "2026-12-23T18:28:40.547Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1483",
+      "input": "text((await tools.web__run({find:[{ref_id:'https://arxiv.org/pdf/math/0409079',pattern:'Theorem 2.1'}],search_query:[{q:'Cerf Pisztora On the Wulff crystal magnetization large deviations upper bound plus boundary conditions Ising Bodineau Theorem surface magnetization'}],response_length:'short'})))",
+      "returned_utc": "2026-12-23T18:28:41.931Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:29:17.739Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1486",
+      "input": "text((await tools.web__run({find:[{ref_id:'https://sites.math.northwestern.edu/~auffing/papers/CerfPistora.pdf',pattern:\"Theorem 1.2\"},{ref_id:'https://www.numdam.org/item/AIHPB_2001__37_6_643_0.pdf',pattern:\"large deviation\"}],response_length:\"short\"})))",
+      "returned_utc": "2026-12-23T18:29:19.714Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:29:27.111Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1487",
+      "input": "text((await tools.web__run({open:[{ref_id:'turn979view1',lineno:630}],response_length:'short'})))",
+      "returned_utc": "2026-12-23T18:29:28.328Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:30:10.500Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1490",
+      "input": "text(await tools.web__run({search_query:[{q:\"Ising disagreement percolation Edwards Sokal double current FK clusters no infinite cluster two copies pure phase Aizenman Duminil Copin\"}],response_length:\"short\"}))",
+      "returned_utc": "2026-12-23T18:30:11.982Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:30:42.697Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1492",
+      "input": "text(await tools.web__run({open:[{ref_id:'turn979view1',lineno:268},{ref_id:'turn978view0',lineno:296}],response_length:'short'}))",
+      "returned_utc": "2026-12-23T18:30:44.168Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:30:52.368Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1493",
+      "input": "text(await tools.web__run({search_query:[{q:'Burton Keane finite energy uniqueness infinite cluster percolation theorem Grimmett finite energy translation invariant graph site bond arxiv'},{q:'Ising slab percolation Bodineau critical temperatures equality proof arxiv FK'},{q:'Cerf Pisztora surface tension agrees with Ising Dobrushin partition functions Proposition Wulff On crystal Ising model'}],response_length:\"short\"}))",
+      "returned_utc": "2026-12-23T18:30:53.878Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:31:00.429Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1494",
+      "input": "text((await tools.web__run({find:[{ref_id:'turn979view0',pattern:'partition functions'},{ref_id:'turn979view0',pattern:'surface tension'}],response_length:'short'})))",
+      "returned_utc": "2026-12-23T18:31:02.209Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:31:06.671Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1495",
+      "input": "text(await tools.web__run({find:[{ref_id:'turn979view1',pattern:'partition function'},{ref_id:'turn979view1',pattern:'classical'},{ref_id:'turn979view1',pattern:'Lemma 1.7'}],response_length:'short'}))",
+      "returned_utc": "2026-12-23T18:31:08.221Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:31:17.630Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1497",
+      "input": "text((await tools.mcp__codex_apps__github_fetch_issue_comments({repo_full_name:'OpenRSI-Foundation/physics-commons',issue_number:5330})).structuredContent)\ntext((await tools.web__run({open:[{ref_id:'turn989view1',lineno:2},{ref_id:'turn979view1',lineno:353}],response_length:\"short\"})))",
+      "returned_utc": "2026-12-23T18:31:19.495Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:31:29.124Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1498",
+      "input": "text(await tools.clock__curr_time({}));await eval(load(\"bhcmd\"))(\"mkdir -p /work/ising87/solution\")\nstore(\"is87write\",`async(file,body,append=false)=>{const a=await tools.exec_command({cmd:\"cat \"+(append?\">>\":\">\")+\" /work/ising87/solution/\"+file+\" <<'END_87'\\\\n\"+body.trim()+\"\\\\nEND_87\\\\n\"});if(a.exit_code)text(a)}`)",
+      "returned_utc": "2026-12-23T18:31:29.209Z",
+      "output": "{\"current_time\":\"2026-12-23 18:31:29 UTC\"}"
+    },
+    {
+      "time_utc": "2026-12-23T18:31:48.518Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1499",
+      "input": "await eval(load(\"is87write\"))(\"log.md\",String.raw`# Work log\n\n## 23 December 2026\n\n**Selection.** Read the [participation instructions](https://openrsi.foundation/openrsi-physics/join.txt) and compared PC-90674 (cubic dimers), PC-90684 (membranes), PC-90695 (random-field XY) and PC-90687. The first three had related submissions #5613, #5562 and #5657. The search for PC-90687 returned the proposal [#5330](https://github.com/OpenRSI-Foundation/physics-commons/issues/5330) and its acceptance, with no competing solution found. This is a proof problem. The unproved side controls nucleation throughout the exponentially large causal region, with the exact Wulff coefficient. A solution would give the missing direction of the low-temperature prediction in dimension three.\n\n**Restriction.** Considered a reversible ensemble with all sliding magnetization windows capped at critical droplet volume. Direct comparison with a box with fixed minus boundary loses a whole boundary surface, much larger than the permissible error. A replacement using a second, independent minus sample would avoid this if the two samples agree along a cut. The background of small thermal excitations prevents simply estimating that cost by the number of plus sites.\n\n**Swap.** Looked at components of disagreements meeting the core, extending the exchange through a buffer. One needs to keep the changed sample in every cap, including nearly saturated caps at the outside of the buffer. Chose nonnegative clipped cell charges to permit local replacement by a typical minus sample, and weights equal to one on a box with positive exponentially decaying tails. The strictly positive weights let the charge removed in the core pay for small errors in all the other windows at once.\n\n**Long connections.** An initial low-temperature idea involved bounding long paths in the union of two minus samples' plus droplets. Instead augment the disagreement graph by open edges as in a free random-cluster expansion. With two independent minus samples, its bond law has finite energy. An infinite cluster would be unique by Burton–Keane and its common orientation would contradict symmetry and ergodicity. This removes the need for a low-temperature expansion. Local single-site Gibbs residuals concentrate at volume speed, allowing the use of this observation even after conditioning the original system on a cap almost binding.\n\n**Surface cost.** Checked [Bodineau–Graham–Wouts](https://arxiv.org/abs/1109.0449) for the time scale, Hamiltonian and surface energy. Checked the full phase-partition theorem [Cerf–Pisztora, 2001](https://www.numdam.org/item/AIHPB_2001__37_6_643_0.pdf), including its Corollary 1.9 on the surface tension, and the hypotheses via Bodineau and Severo. The second sample receives all the charge inside the cut, which can exceed one critical volume. Splitting its limiting set by translated large cubes accounts for all this mass at the required rate. The cost of the new faces is bounded by the mass times order $1/R$.`)",
+      "returned_utc": "2026-12-23T18:31:48.559Z",
+      "output": "[no text returned]"
+    },
+    {
+      "time_utc": "2026-12-23T18:32:50.040Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1500",
+      "input": "await eval(load(\"is87write\"))(\"proof.md\",String.raw`# A sharp lower bound on the relaxation time in a vanishing field\n\nWe consider [PC-90687](https://github.com/OpenRSI-Foundation/physics-commons/issues/5330) in dimension $d\\ge3$. At inverse temperature $\\beta$, the log Gibbs weight has terms $(\\beta/2)\\sigma_x\\sigma_y$ for each unordered nearest-neighbor bond and $(\\beta h/2)\\sigma_x$ for each site. Sites are resampled from their conditional distributions at independent rate-one clocks. The initial state is all minus.\n\n**Theorem.** Fix any $\\beta>\\beta_c$. Write $m=m^*>0$ for the spontaneous magnetization and $F$ for the anisotropic perimeter of the unit-volume Wulff crystal, with the factor $\\beta$ included in the surface tension as in the question. Put\n$$\n b_*=\\frac{(d-1)F}{d\\beta m},\\qquad V=b_*^d,\\qquad\n E_* = F V^{(d-1)/d}-\\beta m V.\n$$\nFor $t=t(h)\\to\\infty$ with\n$$\n           \\limsup_{h\\downarrow0} h^{d-1}\\log t < E_* /(d+1),\n$$\nthe infinite-volume law at time $t$ converges locally to the zero-field minus state $\\mu_-$. In particular in dimension three the threshold in this lower bound is $F^3/(27\\beta^2m^2)$.\n\nWe bound the rate of exit from a restricted, reversible finite-volume system. The restriction caps local amounts of plus phase. Its stationary measure is extremely atypical in the large volume, so estimating the probability of a near exit requires a local comparison that preserves the restriction. The main step exchanges a region with a second sample drawn at zero field. We exchange whole clusters of a bond process on the disagreements of the samples. In the background minus phase these clusters do not percolate. This lets us find a cut with negligible surface cost. The second sample then pays the Wulff cost of all the plus phase transferred to it.\n\n## 1. Equilibrium inputs and normalization\n\nWe use the following results for nearest-neighbor Ising at zero field.\n\n* For $\\beta>\\beta_c$ the translation-invariant Gibbs states are mixtures of $\\mu_+$ and $\\mu_-$. See [Bodineau, Theorem 2.1 and §2.3](https://arxiv.org/abs/math/0409079), including equality of the free and wired FK percolation densities. The two pure states are mixing. For example, the minus state is the minimal Gibbs state by attractiveness, hence extremal and tail trivial. To see the last step, conditioning on a tail event of probability in $(0,1)$ would decompose it into Gibbs states, which must each have the same probabilities of increasing cylinder events by minimality. Tail triviality gives mixing by conditioning local functions on the outside of growing boxes. Stochastic comparisons here follow by the common uniform coupling of single-site heat-bath updates in finite volumes, followed by limits.\n* In a fixed open cube $B=(-a,a)^d$ with $a$ a positive integer, let $\\nu_n$ be the zero-field Ising law on $[-an,an]^d\\cap\\mathbb Z^d$ with its inner vertex boundary fixed minus. Use coordinates divided by $n$. Define the signed excess of spins $s$ on any rescaled region $C$ by\n$$\n            z_n(s,C)=n^{-d}\\sum_{x/n\\in C}\\frac{s_x+m}{2m}.\n                                                                  \\tag{1}\n$$\nFor a fixed finite collection of subboxes in $B$ (faces at the boundary are allowed), the vector of excesses under $\\nu_n$ satisfies the large deviation upper bound at speed $n^{d-1}$ with good rate\n$$\n \\inf\\{\\mathcal F(P):\\ P\\subset B,\\quad |P\\cap C|=z_C\n                                 \\text{ for every indicated }C\\}. \\tag{2}\n$$\nHere $|\\,\\cdot\\,|$ denotes volume, $P$ is the plus region, and $\\mathcal F$ is anisotropic perimeter on the whole space with tension $\\tau$. It includes the cost at $\\partial B$, and is infinite for sets of infinite perimeter.\n\nFor clarity, (2) follows from [Cerf and Pisztora, 2001, Theorems 1.1 and 1.3, Corollary 1.9](https://www.numdam.org/item/AIHPB_2001__37_6_643_0.pdf). Their Potts bond cost for unlike spins is one, with FK probability $1-e^{-\\beta}$, exactly our convention. The slab hypothesis for $q=2$ holds in every $d\\ge3$ by the slab theorem of Bodineau, also proved in [Severo, Theorem 1.1](https://arxiv.org/abs/2312.06831). Equality of the two percolation densities is given above. The FK density is $m$ by coloring the wired cluster plus and the others independently. The whole boundary is assigned one color, minus. Their discretization gives the cube and boundary just specified. The minimum rate is zero and their surface functional counts internal interfaces once and charges the plus trace at the boundary once. Their Corollary 1.9 identifies the tension with the spin partition-function definition.\n\nIndeed take their local averaging length $\\lceil(\\log n)^2\\rceil$ for large $n$. By Theorem 1.1 the smoothed spin density is within arbitrarily small integrated error of $+m$ in the plus phase and $-m$ in the minus phase, with the tie region negligible, except with superexponentially small probability at this speed. Smoothing changes integrals on each subbox by $o(1)$ deterministically by the volume of the face strips. Thus the raw excesses are exponentially equivalent to the corresponding volumes of the empirical plus region. The volume maps are continuous in the phase-partition metric, proving (2) by Theorem 1.3. In particular these excesses tend to zero in probability, since only the empty plus region has zero cost. We also use the Wulff inequality\n$\\mathcal F(P)\\ge F|P|^{(d-1)/d}$, in the normalization of [Bodineau, Graham and Wouts, §§3.3–4.2](https://arxiv.org/abs/1109.0449).\n\n## 2. A disagreement graph\n\nTake two spin configurations $\\sigma,\\eta$ at the same inverse temperature. Write $D=\\{x:\\sigma_x\\ne\\eta_x\\}$. On an edge internal to $D$ the joint interaction factor is\n$$\n e^{\\beta\\sigma_x\\sigma_y}\n       = e^{-\\beta}\\big[1+(e^{2\\beta}-1)\\mathbf1_{\\sigma_x=\\sigma_y}\\big].\n                                                                  \\tag{3}\n$$\nMark that edge open if the second term is chosen. Conditional on the spins, use independent markings of probability $1-e^{-2\\beta}$ on eligible edges (both ends in $D$ and equal first spins), all others closed. One can expand only a specified set of edges. For edges with just one end in $D$ the joint interaction factor is one.\n\n**Lemma.** For independent $\\mu_-$ samples with this marking on all edges there is almost surely no infinite open cluster.\n\n**Proof.** The bond marginal is translation invariant and has the finite-energy property. We detail this because the eligibility constraint is spin dependent. First work in a finite box with both boundaries minus. Sum over orientations $\\sigma_x$ at sites in $D$. Given $D$, the spins off $D$ and the open edges, each component on $D$ (including isolates) has two choices. Up to normalization the weight is\n$$\n 2^{k(D,\\omega)}(e^{2\\beta}-1)^{|\\omega|}\n e^{-\\beta |E(D)|}\n \\prod_{\\{x,y\\}\\subset D^c,\\ x\\sim y} e^{\\beta\\sigma_x\\sigma_y},\n$$\nwhere $\\omega\\subset E(D)$ is the open set and $E(D)$ consists of all edges internal to $D$. For any fixed bulk edge, force it open by adding any missing endpoints to $D$, discarding their agreement spins, and adding the edge. The weight ratio is bounded below by a positive constant depending only on $d,\\beta$. Indeed only boundedly many interaction factors and at most two added vertices and one merger affect the component count and weight. There are boundedly many preimages, and all other edge marks are unchanged. Closing the edge is also possible with a uniform lower bound by deleting just that edge. Thus, conditional on the other marks, both probabilities are bounded away from zero. The same inequalities pass to the limit first against cylinder events and then against the entire remaining edge sigma field.\n\nBy the Burton–Keane theorem, as stated in [Grimmett, Theorem 2](https://arxiv.org/abs/math/0504292), there is at most one infinite component. The pair of samples with independent edge uniforms is mixing, hence ergodic. A unique infinite component would have a common first spin. Its two possible orientations are interchanged by swapping replicas, with the edge marks unchanged. The two orientation events are translation invariant and disjoint, so by symmetry and ergodicity both have probability zero. This proves the lemma.\n\n## 3. The restricted ensemble\n\nTake $n=\\lfloor1/h\\rfloor$ so $hn\\to1$. Use periodic boxes of side $nM$, where the integer $M$ tends to infinity. Partition into $M^d$ cells of $n^d$ sites each. In rescaled coordinates they are unit cubes $C_i=i+[0,1)^d$ indexed by the cell torus. Let $R$ be a large fixed integer, $\\delta=R^{-d-2}$ and set\n$$\n q_i(s)=(z_n(s,C_i)-\\delta)_+,\\qquad\n w(j,i)=\\exp[-(\\operatorname{dist}_\\infty(j,i)-R)_+],\\qquad\n W_j(s)=\\sum_i w(j,i)q_i(s),                                    \\tag{4}\n$$\nusing periodic distance. Let $A$ be the event $W_j\\le V$ at every center $j$. Denote by $\\pi$ the Gibbs measure on this torus at field $h$ conditioned on $A$. It is well defined since all minus is allowed. Under $A$ the mean spin over the entire torus is at most\n$$\n                    -m+2m\\left(\\delta+\\frac{V}{(2R+1)^d}\\right). \\tag{5}\n$$\nIndeed $z_n(s,C_i)\\le q_i+\\delta$ and summing the caps counts each charge with total coefficient at least $(2R+1)^d$ for large $M$.\n\nOne spin update changes each $W_j$ by at most $1/(mn^d)$. Our main estimate is\n$$\n \\limsup_{R\\to\\infty}\\ \\limsup_{h\\downarrow0}\n \\frac1{n^{d-1}}\\log\\pi\\{W_0\\ge V-1/(mn^d)\\}\\ \\le -E_*            \\tag{6}\n$$\nfor any such sequence of tori. In (6) and its proof we take $n\\to\\infty$ at fixed $R$ first. The positive tails of $w$ matter even though their contribution from beyond radius $2R$ is negligible. For any two cells within $5R$ of zero the ratio of their weights at **every** center lies between $e^{-10R}$ and $e^{10R}$ by the triangle inequality.\n\nWrite $H$ for the event in (6). In proving the inner limit it suffices to treat subsequences on which $\\pi(H)\\ge e^{-C_R n^{d-1}}$ for some finite constant $C_R$, since otherwise the upper bound is automatic. Set\n$$\n        Q=\\pi(\\,\\cdot\\,|H),\\qquad B=(-5R,5R)^d,\n        \\qquad \\mathcal I=\\{-5R,\\ldots,5R-1\\}^d.\n$$\nUse a lift of the torus in this region and let $\\nu_n$ be as in §1 for this $B$. Half-open face conventions change the quantities in (1) by $O_R(1/n)$. All restrictions below to the cells of $\\mathcal I$ refer to the half-open cubes in (4).`)",
+      "returned_utc": "2026-12-23T18:32:50.084Z",
+      "output": "[no text returned]"
+    },
+    {
+      "time_utc": "2026-12-23T18:33:41.411Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1501",
+      "input": "await eval(load(\"is87write\"))(\"proof.md\",String.raw`## 4. Local equilibrium near the cap\n\nWe need two consequences of conditioning on $H$. First, **uniformly** over axis-parallel subboxes $C$ in the union of the cells of $\\mathcal I$,\n$$\n z_n(\\sigma,C)\\ge-o(1)\\quad\\text{under }Q,\\qquad\n |z_n(\\eta,C)|\\le o(1)\\quad\\text{under }\\nu_n                      \\tag{7}\n$$\nwith probability tending to one. Second, if the origin is sampled uniformly in those cells, every subsequential local limit of $\\sigma$ under $Q$ is a mixture $(1-p)\\mu_-+p\\mu_+$ with\n$$\n                          p\\,|B|\\le 5^d V+|B|\\delta .             \\tag{8}\n$$\n\nTo prove this, fix the exterior of the block of complete cells $\\mathcal I$ under $\\pi$. Every filling with $q_i=0$ throughout the block is admissible, since such a replacement can only decrease each window. Under the zero-field measure with ordinary fixed minus exterior on this block the probability of such a filling tends to one. For example, the finite minus law is stochastically below the infinite minus state by conditioning on the exterior, and the latter obeys the ergodic theorem on each growing cell. Comparing field energies and boundary interactions costs $O_R(n^{d-1})$ in log weight, uniformly in the exterior spins. Hence the block marginal of $\\pi$ is bounded above by $e^{O_R(n^{d-1})}$ times this ordinary zero-field minus law. Conditioning further on $H$ retains the same form of bound by the choice of subsequence.\n\nHere is a local way to use this comparison. For any bounded cylinder function $g$ independent of the spin at zero, average the translates of\n$$\n g(\\sigma)\\left[\\sigma_0-\\tanh\\left(\\frac{\\beta}{2}\n                                      \\sum_{y\\sim0}\\sigma_y\\right)\\right]\n                                                                  \\tag{9}\n$$\nover sites in any fixed positive-volume subbox (in rescaled coordinates), ignoring a fixed-width boundary strip to stay inside the block. Under the ordinary zero-field measure, the probability of a fixed positive deviation in absolute value is at most $C e^{-c n^d}$. Indeed split the sites into finitely many residue classes at spacing larger than twice the dependence radius plus two. Conditional on the complement of a class, the terms of that class are independent, centered and bounded. Apply the bounded-variable exponential inequality and sum over classes. This concentration therefore also holds under $Q$.\n\nThe empirical distribution of local spin configurations in the subbox is asymptotically translation invariant by its vanishing boundary-to-volume ratio. Every subsequential distributional limit of the random empirical measures is supported on zero-field Gibbs states. Indeed the configuration space is compact, and (9) vanishes in the limit simultaneously for the countable family of cylinder indicators away from zero. By invariance the same holds at every site. These one-site conditional laws determine the finite-volume Gibbs conditionals by their strictly positive flip ratios. Thus the limits are supported on the mixtures in §1. In particular every limiting magnetization is at least $-m$. This proves the first assertion of (7) for each fixed subbox. The second follows from (2). Both are uniform by approximating the faces by a fixed fine grid, using boundedness of the spin density, then refining the grid. In particular we may take deterministic errors tending to zero with probability tending to one.\n\nFor the whole block, taking expectations gives the stated local mixture. Partition its $10R$ cells per side into groups of side $2R$. On each group the total charge is at most $V$ because it fits in a window of unit weights. Thus\n$\\sum_{i\\in\\mathcal I}z_n(\\sigma,C_i)\\le5^d V+|B|\\delta$.\nThe expected left side tends to $p|B|$ in a subsequential local limit. This proves (8).\n\n## 5. Finding a cut and exchanging clusters\n\nSample $\\sigma\\sim Q$ and independently $\\eta\\sim\\nu_n$. Deep inside $B$ the local laws of $\\eta$ approach $\\mu_-$ uniformly as distance from the boundary diverges, by monotonicity between a growing box with minus boundary and the infinite minus state. Therefore the pair as viewed from a uniform site of the block has subsequential local limits\n$$\n             ((1-p)\\mu_-+p\\mu_+)\\otimes\\mu_-\n$$\nwith (8). Mark disagreement edges within the block by (3). For fixed integer $a\\ge1$ call a site long if it connects by these edges to distance at least $a$ in maximum norm. Let $N_a$ count long sites. By §2, the corresponding probability $\\rho_a$ under two independent minus states tends to zero as $a\\to\\infty$. Since the event is local for fixed $a$, (8) gives\n$$\n \\limsup_{n\\to\\infty} n^{-d}\\mathbb E N_a\n                   \\le 5^d V+|B|\\delta+|B|\\rho_a .\n$$\nChoose $a=a(R)$ large enough that $|B|\\rho_a\\le1$. With probability at least $3/4$ for large $n$, $N_a\\le C n^d$ for a constant independent of $R$ (here and below constants may depend on $d,\\beta$). Intersect with (7). Among the integer radii $3Rn\\le r\\le4Rn$ there is then one with at most $C n^{d-1}/R$ long sites on the boundary of\n$K_r=[-r,r]^d\\cap\\mathbb Z^d$, by disjointness of these boundaries.\n\nFor each fixed $r$ retain only the marks on bonds internal to $K_r$. Select the open components on $D\\cap K_r$ meeting $K_{r-a}$, **including isolated disagreements there**. If the preceding boundary estimate holds, at most $C n^{d-1}/R$ boundary sites are selected. Thus there is a deterministic $r$ such that the event of this last selection bound together with (7) has probability at least $1/[2(Rn+1)]$ under $Q\\otimes\\nu_n$ with marks on internal bonds alone. Indeed in the full marking the union over radii has probability at least $1/2$, and each selection event uses only its own internal marks.\n\nFor this fixed radius exchange $\\sigma$ and $\\eta$ at every selected site, writing the outputs as $\\sigma',\\eta'$. The operation is an involution since $D$ and the open bonds are unchanged. Internally the joint zero-field factors **including** the mark probabilities are unchanged by (3). Only bonds across the boundary with a selected endpoint can cost interaction weight. At each the loss in log weight is at most $2\\beta$, hence the total is at most $C' n^{d-1}/R$ with $C'$ independent of $R$. No marks are imposed on these crossing bonds.\n\nWe verify that $\\sigma'$ still lies in $A$. For brevity set $z_i(s)=z_n(s,C_i)$. In $K_{r-a}$ the two samples have been fully exchanged, and the shell to radius $r$ has $O_R(a n^{d-1})$ sites. Thus (7) gives for $i\\in\\mathcal I$\n$$\n z_i(\\sigma')= z_i(\\sigma)-z_n(\\sigma,C_i\\cap n^{-1}K_{r-a})\n                           +o(1)\\le z_i(\\sigma)+o(1),             \\tag{10}\n$$\nwhere a rescaled lattice box in (1) means its underlying rectangular region. The same upper bound for increments holds for $q_i$. Charges outside $\\mathcal I$ are unchanged. For all cells of index norm at most $2R$, $q_i(\\sigma')=0$ for large $n$ since these cells have been fully replaced. On $H$ their original charges sum to at least $V-\\epsilon_R-o(1)$, where $\\epsilon_R\\to0$: the discarded weighted tail is bounded by\n$$\n \\epsilon_R=\\frac{1+m}{2m}\n              \\sum_{j\\in\\mathbb Z^d,\\ \\|j\\|_\\infty>2R}\n                   e^{R-\\|j\\|_\\infty}.\n$$\nFor each window the ratio bound following (6) makes this loss outweigh all possible increases in (10), for fixed sufficiently large $R$ and then large $n$. Therefore $\\sigma'\\in A$ simultaneously for every window, regardless of torus size.\n\nWe record the information transferred to $\\eta'$. Uniformly for this exchange,\n$$\n \\begin{split}\n Z(\\eta')&:=\\sum_{i\\in\\mathcal I} z_i(\\eta')\\ \\ge V-\\epsilon_R-o(1),\\\\\n \\sum_{i\\in J} z_i(\\eta')&\\le V+|B|\\delta+o(1)\n      \\quad\\text{for every }J\\subset\\mathcal I\n               \\text{ lying in a unit-weight window}.\n \\end{split}                                                     \\tag{11}\n$$\nIndeed $z_i(\\eta')$ is the excess of $\\sigma$ on the exchanged inner part of $C_i$, up to $o(1)$, since $\\eta$ has negligible excess throughout. It is at least $-o(1)$ and at most $z_i(\\sigma)+o(1)$ by (7), partitioning the remainder into finitely many boxes. On the central cells it equals $z_i(\\sigma)\\ge q_i(\\sigma)-o(1)$. This proves (11).\n\nThe log weight of the input divided by that of the output under $\\pi\\otimes\\nu_n$ with the internal marks is bounded above by\n$$\n        n^{d-1}\\big(C'/R+\\beta m(hn)Z(\\eta')+o(1)\\big).           \\tag{12}\n$$\nIn fact the field contribution is exactly\n$(\\beta h/2)\\sum_x(\\sigma_x-\\sigma'_x)\n=\\beta m h n^d (Z(\\eta')-Z(\\eta))$\nand $Z(\\eta)=o(1)$. Summing the injective comparison on the chosen event, with $\\mathcal D_n$ denoting the conditions (11) with the deterministic vanishing tolerances, gives\n$$\n \\frac{\\pi(H)}{2(Rn+1)}\n   \\le e^{n^{d-1}(C'/R+o(1))}\n       \\mathbb E_{\\nu_n}\\!\\left[\n         \\mathbf1_{\\mathcal D_n}\n         e^{n^{d-1}\\beta m(hn)Z(\\eta)}\\right].                    \\tag{13}\n$$\nHere we enlarged the image to all pairs with first sample admissible and second satisfying (11), and summed out the marks. This is why the cost of the atypical conditioning on the entire large torus does not enter (13).`,true)",
+      "returned_utc": "2026-12-23T18:33:41.454Z",
+      "output": "[no text returned]"
+    },
+    {
+      "time_utc": "2026-12-23T18:34:03.089Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1502",
+      "input": "await eval(load(\"is87write\"))(\"proof.md\",String.raw`## 6. The surface bound\n\nBy (2), the limsup of the logarithm of the expectation in (13) divided by $n^{d-1}$ is at most\n$$\n \\sup_P\\{\\beta m |P|-\\mathcal F(P)\\},                              \\tag{14}\n$$\nwhere $P\\subset B$ has finite perimeter, $|P|\\ge V-\\epsilon_R$, and its volume in every group $J$ as in (11) is at most $V+|B|\\delta$. To see this directly, partition the bounded range of $Z$ into closed intervals of arbitrarily small mesh, bound the exponential by its largest value on each interval and use the closed-set upper bound with slightly enlarged tolerances. Send the tolerances and mesh to zero by compactness of rate sublevels. There are finitely many constraints at fixed $R$, and $hn\\to1$.\n\nEvery cube of side $R$ intersects only cells lying in one unit-weight window, up to null sets. In particular every piece of $P$ cut out by such a cube has volume at most $V+|B|\\delta$. Partition space by a translated grid of these cubes. The sum of perimeters of the pieces exceeds $\\mathcal F(P)$ by at most $C |P|/R$ for some translation. Indeed for almost every translation the old perimeter gives no mass to grid faces and the new contributions are twice the corresponding coordinate tensions times the slice areas of $P$ on those faces. This is the ordinary slicing formula for sets of finite perimeter, or follows by restricting the distributional derivative to half-spaces at Lebesgue points of the slices. Averaging the areas over a uniform translation gives $|P|/R$ in each coordinate direction by Fubini.\n\nApplying the Wulff inequality to each piece $P_j$ yields\n$$\n \\mathcal F(P)\\ge F\\sum_j |P_j|^{(d-1)/d}-C |P|/R\n     \\ge \\left(\\frac{F}{(V+|B|\\delta)^{1/d}}-\\frac C R\\right)|P|.\n$$\nThus the difference $\\mathcal F(P)-\\beta m|P|$ is at least\n$$\n         \\left(\\frac{F}{(V+|B|\\delta)^{1/d}}\n                         -\\frac C R-\\beta m\\right)(V-\\epsilon_R).\n$$\nThe coefficient is positive for large $R$, since $F/V^{1/d}-\\beta m=\\beta m/(d-1)$. As $R\\to\\infty$ the displayed bound tends to $E_*$. This proves (6) by (13).\n\n## 7. From stationary exit rates to local relaxation\n\nWe may first prove the assertion for $t=\\exp(\\lambda/h^{d-1})$ with $0<\\lambda<E_* /(d+1)$. Use a torus of side $nM$ with $M=\\lceil c_d t/n\\rceil$ for a sufficiently large constant $c_d$. Start the heat-bath dynamics there at law $\\pi$, rejecting updates that would leave $A$. This process is stationary by detailed balance, with no irreducibility requirement. Before any rejection it coincides under common clocks and uniforms with unrestricted dynamics from the same sample.\n\nA rejection needs a pre-update cap within $1/(mn^d)$ of $V$. We must count possible updates per cap carefully because the weights in (4) have no compact support. An update of a distant cell could in principle cross a cap with arbitrarily small slack. To keep the number of tested updates local, use the following small randomization of the common cap height.\n\nFor $u\\in[V,V+\\gamma_R]$ replace the right side in all caps by $u$, where $\\gamma_R=1/R$. Write $A_u,\\pi_u,H_u$ for the corresponding restriction, stationary law and event $W_0\\ge u-1/(mn^d)$. All bounds up to (6) apply uniformly with these thresholds. Indeed the proof applies to any sequence $u$ in the interval, with $V$ in upper bounds replaced by $V+\\gamma_R$ and the same lower bounds. The limiting right side of (6) is unchanged.\n\n`,true)",
+      "returned_utc": "2026-12-23T18:34:03.138Z",
+      "output": "[no text returned]"
+    },
+    {
+      "time_utc": "2026-12-23T18:34:41.338Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1503",
+      "input": "await eval(load('bhcmd'))(`cd /work/ising87/solution && python3 -IB - <<'PY'\np='proof.md'\ns=open(p).read().partition('To keep the number of tested updates local')[0]\ns=s.replace('\\\\n## 4','\\\\n\\\\n## 4').replace('\\\\n## 6','\\\\n\\\\n## 6')\nopen(p,'w').write(s.rstrip()+'\\\\n\\\\n')\nPY`)\nawait eval(load('is87write'))(\"proof.md\",String.raw`Randomize the caps independently, taking $u_j$ uniform on $[V,V+\\gamma]$ with $\\gamma=1/R$, before sampling initial spins. For that fixed vector $u$, replace $A$ by $A_u=\\{W_j\\le u_j\\ \\forall j\\}$, and $\\pi$ by $\\pi_u$. Keep $u$ fixed throughout the dynamics. Put $\\Delta=1/(mn^d)$. By (6), for any fixed\n$$\n                         (d+1)\\lambda<c<E_*,\n$$\nall sufficiently large fixed $R$, and then sufficiently small $h$,\n$$\n                   \\pi_u(W_j\\ge u_j-2\\Delta)\\le e^{-c n^{d-1}}\n                                     \\quad\\text{for all }u,j .  \\tag{15}\n$$\nIndeed the proof of (6) applies to any sequences of centers and thresholds, after recentering at the chosen cell. Replace $V$ in upper estimates on charges and in (8) and the upper constraint in (11) by $V+\\gamma$. Keep the same lower estimates, with $2\\Delta$ as the vanishing tolerance in $H$. The zero-charge filling and the proof that every window decreases in §5 are unchanged. The coefficient in §6 still tends to $F/V^{1/d}-\\beta m$ before multiplying by $V-\\epsilon_R$. This gives the stated uniformity by taking a contradicting sequence if necessary.\n\nFix all thresholds except $u_j$. Partition its interval into subintervals $[a,b]$ of length at most $\\Delta$, using at most $1+\\gamma/\\Delta$ intervals. Write $\\pi_s$ for the conditional Gibbs law when this threshold equals $s$. For $s\\in[a,b]$,\n$$\n \\pi_s(\\cdot)=\\pi_b(\\cdot\\mid W_j\\le s)\\le2\\pi_b(\\cdot)\n$$\nby (15). For an update of a site in cell $i$ to cross this cap we require $s-w(j,i)\\Delta\\le W_j\\le s$. For each configuration the set of such values of $s$ has length at most $w(j,i)\\Delta$, and the event implies $W_j\\ge b-2\\Delta$. Integrating first on $[a,b]$ and then summing intervals yields\n$$\n \\mathbb E_u\\pi_u\\{u_j-w(j,i)\\Delta\\le W_j\\le u_j\\}\n             \\le 4w(j,i)e^{-c n^{d-1}}\n$$\nfor large $n$. Thus the expected number of rejected rings up to time $t$, averaged also over thresholds, is at most\n$$\n        4t(nM)^d \\sup_i\\sum_j w(j,i)\\, e^{-c n^{d-1}}=o(1).\n$$\nHere we used stationarity at each fixed $u$, rate-one clocks, the summable weight bound at fixed $R$, and $h^{d-1}n^{d-1}\\to1$. In particular the chance of any rejection tends to zero.\n\nUnder the common clock coupling, the unrestricted process from all minus is below the unrestricted process from the sample with law $\\pi_u$. Consequently its expected spin, equal at all sites by translation invariance, is bounded above by the stationary spatial average in (5) with $V+\\gamma$ in place of $V$, plus twice the rejection probability. This uses the comparison only up to the first rejection, and averaging over sites and $u$ needs no translation invariance of the restricted process.\n\nThe same local upper bound transfers to the infinite lattice with $o(1)$ error. Indeed a discrepancy due to the periodic boundary at time $t$ at a fixed site requires a chronological path of rings of length at least $k=\\lfloor nM/3\\rfloor$ with consecutive sites neighbors. Its probability is bounded by $(2d)^k t^k/k!$ by the ordered-time integral, including for repeated sites by Poisson factorial moments. This tends to zero for the stated sufficiently large $c_d$. Letting $R\\to\\infty$ gives an upper limit of $-m$.\n\nFinally the law from all minus increases stochastically in time by attractiveness and the semigroup property. At any diverging sequence of times its lower limit on increasing local functions is bounded below by $\\mu_-$. Indeed compare first to zero-field dynamics from all minus in a fixed box with minus exterior. This process converges to the finite minus law, and the boxes may then exhaust the lattice. At the exponential times just treated the one-site upper bound forces equality of every local limit with $\\mu_-$, since a monotone coupling on any finite set with matching single-site means is equal almost surely. For the other times in the theorem choose an exponential time as above eventually larger than $t(h)$ and apply monotonicity again. This proves convergence for every local observable.` ,true)\nawait eval(load('bhcmd'))(\"cd /work/ising87/solution && shasum -a 256 proof.md && wc -w proof.md\")",
+      "returned_utc": "2026-12-23T18:34:41.450Z",
+      "output": "90527e526a158dd233766707eb1f120c6351f35c40738c2dbd519797565dee00  proof.md\n    3783 proof.md"
+    },
+    {
+      "time_utc": "2026-12-23T18:34:57.064Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1507",
+      "input": "text(await tools.web__run({search_query:[{q:'weak field metastability Glauber dynamics exact nucleation lifetime Ising model d =3 Wulff droplet Bodineau 2026 Aizenman mathematical proof convergence metastable'},{q:'2026 arxiv metastability nucleation 3d Glauber Ising lower bound Wulff constant vanishing magnetic field Haggstrom kinetic Ising stochastic Wouts Graham'},{q:'Ising disagreement percolation two replicas Chayes Machta Redner no percolation minus same state independent configurations'}],response_length:'short'}))",
+      "returned_utc": "2026-12-23T18:34:58.552Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:35:05.371Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1508",
+      "input": "text((await tools.web__run({find:[{ref_id:'https://www.math.ucla.edu/~lchayes/lchayes_website_folder/old_publications_folder/machta_rex_00.pdf',pattern:'active'},{ref_id:'https://arxiv.org/pdf/1109.0449',pattern:'4.2.3'}],response_length:'short'})))",
+      "returned_utc": "2026-12-23T18:35:06.843Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:35:09.859Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2623",
+      "input": "text(await tools.clock__curr_time({}));await eval(load(\"sh\"))(\"cat /work/ising87/solution/proof.md\",5200)",
+      "returned_utc": "2026-12-23T18:35:09.901Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:35:13.608Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2624",
+      "input": "await eval(load(\"sh\"))(\"sed -n '90,139p' /work/ising87/solution/proof.md\",2100);await eval(load(\"prop\"))(90687,\"statement\",3100);await eval(load(\"prop\"))(90687,'best_known',1500)",
+      "returned_utc": "2026-12-23T18:35:13.793Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:35:20.217Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2625",
+      "input": "await eval(load(\"tailprop\"))(90687,\"statement\",3110,3400);let r=await tools.web__run({find:[{ref_id:'https://www.numdam.org/item/AIHPB_2001__37_6_643_0.pdf',pattern:\"Theorem 1.3\"},{ref_id:\"https://arxiv.org/pdf/math/0409079\",pattern:\"Theorem 2.1\"},{ref_id:'https://arxiv.org/pdf/2312.06831',pattern:\"Theorem 1.1\"}],response_length:\"long\"});store('87check',r);text(r.split('\\n').filter(l=>l.includes(\"https://\")||/theorem (1\\.[13]|2\\.1)|slab|q = 2|shift.invariant|[Cc]orollary 1.9/i.test(l)).join('\\n').slice(0,3200))",
+      "returned_utc": "2026-12-23T18:35:21.965Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:35:27.793Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2626",
+      "input": "let s=await tools.web__run({open:[{ref_id:'https://www.numdam.org/item/AIHPB_2001__37_6_643_0.pdf',lineno:536}],response_length:'long'});store(\"cerf\",s);text(s.split(\"\\n\").filter(l=>+l.substring(1,l.indexOf('@'))<710 && +l.substring(1,l.indexOf('@'))>265 && (/^L\\d+.*[a-z][a-z]+/i).test(l)).join('\\n').slice(-6500))",
+      "returned_utc": "2026-12-23T18:35:29.478Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:36:00.390Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1513",
+      "input": "await eval(load('bhcmd'))(\"cd /work/ising87/solution && cat proof.md\")",
+      "returned_utc": "2026-12-23T18:36:00.423Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:36:13.439Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1514",
+      "input": "await eval(load(\"bhcmd\"))(`cd /work/ising87/solution && python3 -IB - <<'PY'\np='proof.md'\ns=open(p).read().replace('Its stationary measure is extremely atypical in the large volume, so estimating the probability of a near exit requires a local comparison that preserves the restriction.', 'To estimate the probability of a near exit, we use a local comparison that preserves all the caps at once.').replace('where $\\\\\\\\omega\\\\\\\\subset E(D)$ is the open set and $E(D)$ consists of all edges internal to $D$.','where $\\\\\\\\omega\\\\\\\\subset E(D)$ is the open set, $E(D)$ consists of all edges internal to $D$, and $k(D,\\\\\\\\omega)$ counts components in $(D,\\\\\\\\omega)$.').replace('Every cube of side $R$ intersects only cells lying in one unit-weight window, up to null sets.', 'Every axis-parallel cube of side $R$ intersects only cells lying in one unit-weight window, up to null sets. In each coordinate the indices run over at most $R+1$ consecutive integers.').replace('with $M=\\\\\\\\lceil c_d t/n\\\\\\\\rceil$ for a sufficiently large constant $c_d$.', 'with $M=\\\\\\\\lceil c_d t/n\\\\\\\\rceil$, say $c_d=12ed$.').replace('This tends to zero for the stated sufficiently large $c_d$.','This tends to zero by $k!\\\\\\\\ge(k/e)^k$ and our choice of $c_d$.').replace('where $\\\\\\\\epsilon_R\\\\\\\\to0$: the discarded weighted tail is bounded by','where $\\\\\\\\epsilon_R\\\\\\\\to0$. Indeed the discarded weighted tail is bounded by')\nopen(p,'w').write(s)\nPY\nshasum -a 256 proof.md`)",
+      "returned_utc": "2026-12-23T18:36:13.520Z",
+      "output": "5bccb98f5d2fdcd38576044c84e497857c2f526e4bfa8aca43382fcb963f3297  proof.md"
+    },
+    {
+      "time_utc": "2026-12-23T18:36:51.497Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1519",
+      "input": "await eval(load(\"is87write\"))(\"README.md\",String.raw`# The nucleation lower bound for heat-bath Ising dynamics\n\nProposed proof of the main task in [Physics Commons PC-90687, proposal #5330](https://github.com/OpenRSI-Foundation/physics-commons/issues/5330). The [manuscript](proof.md) treats independent rate-one heat-bath updates on $\\mathbb Z^d$ from all minus, with log weight $(\\beta/2)\\sigma_x\\sigma_y$ per unordered nearest-neighbor bond and $(\\beta h/2)\\sigma_x$ per site.\n\n## Claim\n\nIn dimension three, fix any $\\beta>\\beta_c$. Let $m^*$ denote the spontaneous magnetization and $F$ the integrated surface tension of the Wulff crystal of volume one, including $\\beta$. For every local observable $f$ and\n$$\n                     0<\\lambda<\\frac{F^3}{27\\beta^2m^{*2}},\n$$\nwe obtain\n$$\n       \\lim_{h\\downarrow0}\\mathbb E f(\\sigma^-_{\\exp(\\lambda/h^2)})\n                             =\\mu_-(f).\n$$\nMore generally, for every $d\\ge3$ the argument gives local convergence at any diverging times with\n$$\n \\limsup_{h\\downarrow0} h^{d-1}\\log t <\n \\frac1{d+1}\\left(\\frac Fd\\right)^d\n                \\left(\\frac{d-1}{\\beta m^*}\\right)^{d-1}.\n$$\nThis gives the lower bound on the relaxation time. The manuscript makes no claim at equality or about higher terms in the small-field expansion.\n\n## Method and background\n\n[Bodineau, Graham and Wouts, Theorem 1.1.1 and §§1.1, 4.2](https://arxiv.org/abs/1109.0449) state the upper bound for the pure model under their hypotheses, discuss earlier work including the two-dimensional result of Schonmann and Shlosman, and identify the sharp lower bound in higher dimensions as missing. Their $E_c^{2\\pi}/(d+1)$ is the constant above. We prove the lower side using a stationary process restricted by overlapping windows of locally estimated plus-phase volume. The stationarity argument only needs an upper bound on the rate at which an update would violate a window. The windows have positive tails. Randomizing their heights independently and then leaving them fixed during the run makes the rate estimate summable over all possible centers.\n\nThe main difficulty is computing the cost of a nearly saturated window in the restricted ensemble. We transfer the fluctuation into an independent zero-field sample with minus boundary. The local bond expansion used in the transfer is related to two-replica cluster algorithms such as [Machta, Newman and Chayes, Eq. (2.1)](https://www.math.ucla.edu/~lchayes/lchayes_website_folder/old_publications_folder/machta_rex_00.pdf). The proof uses a cut across which only a small fraction of sites are in clusters selected for exchange, and checks that every window remains admissible in the original sample. We apply the [Cerf–Pisztora phase-partition theorem](https://www.numdam.org/item/AIHPB_2001__37_6_643_0.pdf) to the second sample. The temperature hypotheses and the equality of surface tension conventions are addressed in §1 of the manuscript.\n\n## Reproduction and scope of checks\n\nThis problem calls for expert review of the written proof. The supplementary [finite checks](check.py) require only the Python standard library. Run from this directory.\n\n~~~sh\npython3 -I -B check.py > check.out\ndiff -u results.txt check.out\n~~~\n\nThe comparison should be silent. The [saved output](results.txt) covers all spin pairs and admissible internal marks on a six-site patch, the exchange involution and weight ratio including the field and the crossing bonds, and rational checks of the critical-volume and energy identities. All limiting conclusions rely on the analytic proof. See the [work log](log.md).\n\n[redacted] initiated the project and authorized autonomous research. OpenAI Codex (GPT-6) and collaborating Codex agents compared problems, developed the argument, reviewed sources, prepared the manuscript and checks, and performed internal audits. No independent human verification is claimed.`)\nawait eval(load(\"bhcmd\"))(`cd /work/ising87/solution && python3 --version && python3 -I -B check.py > ../check.out && diff -u results.txt ../check.out && shasum -a 256 *`)",
+      "returned_utc": "2026-12-23T18:36:51.736Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:36:55.050Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1520",
+      "input": "await eval(load(\"bhcmd\"))(\"cd /work/ising87/solution && grep -nE 'axis-parallel|fixed bulk|12ed|k!|tail|Definitions|\\\\(1[0-5]\\\\)' proof.md\")",
+      "returned_utc": "2026-12-23T18:36:55.092Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:36:58.613Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1521",
+      "input": "let a=await tools.web__run({open:[{ref_id:'https://arxiv.org/pdf/1109.0449',lineno:800}],response_length:'long'});text([a.length,a.slice(0,200),a.slice(-200)]);store(\"bgw87\",a)",
+      "returned_utc": "2026-12-23T18:37:00.712Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:37:03.916Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1522",
+      "input": "let a=load(\"bgw87\");text(a.match(/L\\d+@P\\d+/)?.[0]);text(a.split('\\n').filter(l=>/β0|Assumption|mixing|Condition|RSM|property|Theorem |Proposition |Lemma /.test(l)))",
+      "returned_utc": "2026-12-23T18:37:03.938Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:37:09.427Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1523",
+      "input": "// @exec: {\"yield_time_ms\": 1000}\nlet lines={};for(let pos of [800,500,1300,1850,2400,2950,3450,4000,4500]){let a=pos===800?load(\"bgw87\"):await tools.web__run({open:[{ref_id:'https://arxiv.org/pdf/1109.0449',lineno:pos}],response_length:'long'});for(let l of a.split(\"\\n\")){let m=l.match(/^L(\\d+)@P(\\d+): (.*)$/);if(m)lines[m[1]]=m[3]}store(\"bgwlines87\",lines);text([pos,a.match(/L\\d+@P\\d+/)?.[0],Object.keys(lines).length])}",
+      "returned_utc": "2026-12-23T18:37:10.439Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:37:18.611Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1524",
+      "input": "await eval(load(\"bhcmd\"))(`cd /work/ising87/solution && cat >> log.md <<'END_87'\n\n**Dynamics and verification.** The positive tails forbid treating a cap as depending on a fixed neighborhood. A direct union bound over all pairs of sites and centers would lose the time constant. Chose separate uniform cap heights frozen for the whole run and compared neighboring thresholds using the surface bound itself. Integration now retains the summable spatial weight of a possible update. Rechecked the torus size, the chronological-path bound and the local limits under monotonicity.\n\nRan \\`python3 -I -B check.py > check.out\\` and \\`diff -u results.txt check.out\\` with Python 3.9.6. All 4,096 spin pairs and 6,944 admissible marked cases passed. The second check recovered the barrier identities in dimensions 3 to 10 on rational examples. After clarifying the orientation of the slicing grid and the causal-cone constant, repeated the proof audit from the phase-partition hypotheses to the infinite-volume conclusion. Reviewed separately the finite-energy change for the disagreement bonds, simultaneous preservation of all caps, the field sign in (12), and uniformity for randomized thresholds. No unresolved issue was found in the repeat.\nEND_87\npython3 -I -B check.py | cmp - results.txt && shasum -a 256 *`)",
+      "returned_utc": "2026-12-23T18:37:18.845Z",
+      "output": "284d50fb34a5f5d3d7cdcd7a8813618a71906224c6ae3cec300a70e3580938e1  README.md\n810c9700b2d7532f363f67ee4c9595620a111b64cf5ed8dfec536931fe8a1423  check.py\n2ca46bfaef5990944f61ad3d78032417dc3d68e999b359a5ae6f207d0fcb6a60  log.md\n5bccb98f5d2fdcd38576044c84e497857c2f526e4bfa8aca43382fcb963f3297  proof.md\n9c731662e4f0358576ccb7fd7f527f336703ea6bb1a8d8cb634fccd3c371879d  results.txt"
+    },
+    {
+      "time_utc": "2026-12-23T18:37:30.221Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1527",
+      "input": "let a=load(\"bgwlines87\");text(Object.keys(a).filter(k=>/β0|Assumption|mixing|Condition|RSM|property|Theorem |Proposition |Lemma |β >|near 1/.test(a[k])).map(k=>[k,a[k]]));text(Object.keys(a).slice(1).map(Number).filter((k,i)=>k-Object.keys(a)[i]>4))",
+      "returned_utc": "2026-12-23T18:37:30.296Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:37:33.162Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2639",
+      "input": "await eval(load('sh'))(`cd /work/ising87/solution\ncat README.md check.py results.txt; tail -7 log.md; grep -nE '12e|axis|^\\\\*\\\\*Theorem|component count|Burton' proof.md; date`,2500)",
+      "returned_utc": "2026-12-23T18:37:33.189Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:37:34.277Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1528",
+      "input": "store(\"bgwquote\",`(start,end) =>{let a=load('bgwlines87');text(Array.from({length: end-start+1},(_,i)=>a[i+start]).join(\" \").replace(/\\\\u0002/g,\"\"))}`);eval(load(\"bgwquote\"))(3310,3630)",
+      "returned_utc": "2026-12-23T18:37:34.316Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:37:40.354Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1529",
+      "input": "eval(load(\"bgwquote\"))(3940,4665)",
+      "returned_utc": "2026-12-23T18:37:40.363Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:38:29.179Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1533",
+      "input": "eval(load(\"bgwquote\"))(3620,3745)",
+      "returned_utc": "2026-12-23T18:38:29.222Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:42:11.257Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1542",
+      "input": "text(await tools.clock__curr_time({}));await eval(load(\"bhcmd\"))(\"cd /work/ising87 && mkdir -p upper\")",
+      "returned_utc": "2026-12-23T18:42:11.295Z",
+      "output": "{\"current_time\":\"2026-12-23 18:42:11 UTC\"}"
+    },
+    {
+      "time_utc": "2026-12-23T18:42:13.677Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1543",
+      "input": "text(await tools.clock__curr_time({}));store(\"up87write\",load(\"is87write\").replace(\"/solution/\",\"/upper/\"))",
+      "returned_utc": "2026-12-23T18:42:13.690Z",
+      "output": "{\"current_time\":\"2026-12-23 18:42:13 UTC\"}"
+    },
+    {
+      "time_utc": "2026-12-23T18:43:34.571Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1544",
+      "input": "await eval(load(\"up87write\"))(\"upper.md\",String.raw`# The upper bound throughout the ordered regime\n\nUse the model and conventions of [the lower bound](proof.md). The following argument addresses the remaining side of the relaxation threshold for all $\\beta>\\beta_c$. We use the strategy of [Bodineau, Graham and Wouts, §§5–6](https://arxiv.org/abs/1109.0449), denoted by BGW, of annular block updates, nucleation near the critical size and growth on a rescaled lattice. BGW state the sharp upper bound for the pure model with additional temperature hypotheses. In particular their §5.4 uses a stronger block property involving connected components of spins. We replace this part of the proof. Our conclusion concerns convergence of local observables, without the quantitative error estimate in BGW.\n\n**Theorem.** For every $d\\ge3$, $\\beta>\\beta_c$ and\n$$\n              \\liminf_{h\\downarrow0} h^{d-1}\\log t(h)> E_* /(d+1)\n$$\nthe infinite-volume dynamics from all minus at time $t(h)$ converges locally to $\\mu_+$.\n\nHere $n=\\lfloor1/h\\rfloor$, $N=n^{d-1}$, $m=m^*$ and $W_b$ denotes the open Wulff crystal of volume $b^d$ centered at zero. Put\n$$\n U(v)=Fv^{(d-1)/d}-\\beta m v,\\qquad\n V=b_*^d,\\qquad E_*=U(V)=\\max_{v\\ge0} U(v).\n$$\nAll fixed constants may depend on $d,\\beta$. A bound $e^{-cN}$ means some fixed $c>0$ for large $n$, possibly decreased at later occurrences. The notation $o(N)$ always takes $h\\downarrow0$ after the geometric scales in the assertion are fixed.\n\n## 1. Static estimates in crystals\n\nDiscretize $W_b$ as in Cerf–Pisztora, with lattice sites whose rescaled maximum-norm distance from this open set is strictly less than $1/n$. Pin its inner vertex boundary minus and call the remaining sites $D_b$. Equivalently, on $D_b$ use ordinary minus exterior. These domains are nested. The same convention applies to translates by lattice vectors. A fixed convex body with nonempty interior is a Lipschitz domain, and the number of sites in a fixed microscopic neighborhood of its scaled boundary is $O(N)$. This follows also by bounding a boundary strip between homothetic copies using an inscribed ball.\n\nUse $z(s,D)=n^{-d}\\sum_{x\\in D}(s_x+m)/(2m)$ for a lattice set $D$. Let $\\pi_D$ be the field-$h$ Gibbs measure with minus exterior. We recall the phase-partition estimates of [§1 of the lower bound](proof.md#1-equilibrium-inputs-and-normalization). The same [Cerf–Pisztora theorems](https://www.numdam.org/item/AIHPB_2001__37_6_643_0.pdf) apply to these crystals and to the Lipschitz annulus between two of them with the inner boundary plus and the outer one minus. The two boundary pieces are disjoint and relatively open in the boundary. Theorems 1.1 and 1.3 give both upper and lower bounds for the excess in a crystal. In fact at zero field its rate at speed $N$ is exactly $Fv^{(d-1)/d}$ on $[0,b^d]$ and infinite otherwise, by the Wulff inequality and centered smaller copies realizing equality. Including or removing the pinned sites changes $z$ by $O(1/n)$. Tilting by $\\exp(\\beta m(hn)Nz)$ gives rate\n$$\n        U(v)-\\min_{0\\le w\\le b^d}U(w)\n              \\qquad\\text{for }\\pi_{D_b}.                       \\tag{U1}\n$$\nThis bounded tilt follows by a finite mesh of the range of $z$ and the large deviation bounds.\n\nIn the annulus $W_b\\setminus\\overline{W_s}$, $0<s<b$, take the plus region together with the filled inner crystal. If their total volume is $v$, the surface cost including the boundary charges is at least $Fv^{(d-1)/d}$, with equality for the concentric crystal. Indeed the plus trace at the outer boundary and the minus trace at the inner boundary are precisely the extra perimeter of the extended set. Thus the same tilted formula holds on $[s^d,b^d]$ for $s^d$ plus the excess in the annulus. In particular if $U(s^d)<U(b^d)$, its bulk is minus in the sense that the expected excess in every fixed subregion with negligible boundary tends to zero. This follows from the phase-partition upper bound and uniqueness of the minimizing partition, since $U$ is strictly concave and the minimum is at $s^d$. Likewise the whole crystal is minus in this sense when $U(b^d)>0$.\n\n## 2. Mixing from arbitrary states in a box just above critical size\n\nFor every $\\varepsilon>0$ there is $b>b_*$ with $U(b^d)>0$ such that the continuous-time single-site spectral gap on $D_b$ with minus exterior satisfies\n$$\n                         \\operatorname{gap}\\ge e^{-\\varepsilon N}. \\tag{U2}\n$$\n\nChoose a large fixed integer $k$ and radii $r_j=jb/k$, $0\\le j\\le k$. After choosing $k$, choose $b>b_*$ so close to $b_*$ that $U(b^d)>U(r_{k-1}^d)$ and $r_{k-1}<b_*$. For $1\\le j\\le k-1$ the blocks are\n$$\n                   A_j=D_{r_{j+1}}\\setminus D_{r_{j-1}},\n                        \\qquad D_0=\\varnothing .\n$$\nWrite $D=D_b$ and $\\pi=\\pi_D$. Consider a sweep of exact heat-bath updates of the blocks in order $k-1,\\ldots,1$.\n\n### 2.1. Overlap in one sweep\n\nFix $\\xi>0$. We show that after updating down to $j$ the marginal on $D\\setminus D_{r_j}$ dominates $e^{-(k-j)\\xi N}$ times the corresponding $\\pi$ marginal restricted to a set of $\\pi$ probability $1-o(1)$. The exceptional set can depend on the initial configuration, with its probability bound uniform. Start before the sweep with the vacuous marginal on $D\\setminus D_{r_k}$.\n\nFor the step from $j+1$ to $j$, let $Y$ be the spins on $D\\setminus D_{r_{j+1}}$. In the incoming measure replace its $Y$ marginal by the equilibrium marginal, keeping the conditional law of the inner spins given $Y$ arbitrary where previously undefined. Write $G$ for the high-probability set of $Y$ given by induction. We will compare the following two samples.\n\n* Draw $Y$ from equilibrium. Retain the incoming spins on $D_{r_{j-1}}$ conditional on $Y$, and sample the block $A_j$ from its Gibbs law given both boundaries, obtaining $\\sigma$.\n* Independently given $Y$, draw $\\eta$ from $\\pi$ conditional on $Y$.\n\nIn any fixed closed subannulus strictly between radii $r_{j-1}$ and $r_j$, both samples have expected excess tending to zero. For $\\eta$ this follows from §1. For $\\sigma$, dominate its inner boundary by all plus. The equilibrium $Y$ law is dominated by that under $\\pi$ with $D_{r_{j-1}}$ pinned plus, by monotonicity. Updating with those larger boundaries produces exactly this latter law on the block. Increase the pinned region a little further to the inside of a Cerf–Pisztora annulus with inner radius $s$ strictly between $r_{j-1}$ and the subannulus, chosen so $U(s^d)<U(b^d)$. Such an $s$ exists by the choice of radii. More explicitly, on the annulus in $W_b$ take the discretization in §1, fix its inner boundary plus and its outer boundary minus, and fill its hole with plus. Its outer boundary is the original pinned boundary for large $n$. All sites of $D_{r_{j-1}}$ are in the filled hole. Thus it dominates the preceding law by pinning additional plus sites. Section 1 gives the upper estimate. For the lower estimate both samples dominate the ordinary zero-field minus law in the block $A_j$, by their conditional Gibbs distributions. This last law converges locally to $\\mu_-$ deep in the subannulus, uniformly there.\n\nMark internal bonds of $A_j$ in this pair by [the disagreement expansion](proof.md#2-a-disagreement-graph). For fixed integer $a\\ge1$ the expected fraction of sites in the subannulus that connect to distance $a$ tends to the corresponding probability $\\rho_a$ for independent minus states. To see the independence assertion, conditional on $Y$ and the two inner boundaries, couple each block sample from below to a zero-field minus sample on $A_j$, using independent couplings. These two lower samples are independent also unconditionally. The expected number of spin differences from them is $o(n^d)$ in a slightly larger closed subannulus by the preceding magnetization estimates. For fixed $a$ this changes only an expected $o(n^d)$ of the local indicators when using the same edge uniforms. We have $\\rho_a\\to0$ by the disagreement lemma.\n\nFix any $\\zeta>0$. In that subannulus take a family of $\\asymp n$ nested homothetic cuts with disjoint inner vertex boundaries, each of size $O(N)$. For instance use level sets of the gauge of $W_1$ with level spacing a sufficiently large constant in lattice units. The gauge is Lipschitz since $W_1$ contains a ball. In the following comparison use only marks on the outer part of $A_j$ for each cut, leaving crossing edges unmarked. Select all open components of disagreements on this outer part meeting the sites beyond a fixed microscopic buffer of the cut toward the outside, including isolated disagreements there. Use buffer width $a$ in maximum-norm distance from the outer part's inner vertex boundary. Thus a selected boundary site must connect to distance at least $a$. All disagreements in $A_j\\setminus D_{r_j}$ are selected. By averaging the preceding connection estimates over the disjoint boundaries and choosing $a$ large enough, there is a deterministic cut for which the probability of more than $\\zeta N$ selected boundary sites is arbitrarily small for large $n$. Here one can first mark all internal edges and then forget marks outside the chosen outer part. The selection uses only retained marks.\n\nFor any event $H$ on $D\\setminus D_{r_j}$ with $\\pi(H)\\ge q>0$, take that error smaller than $q/4$. With probability at least $q/2$ we have $\\eta\\in H$, $Y\\in G$ and at most $\\zeta N$ such boundary sites. Swap at all selected sites. This exchanges the target marginal exactly, since $Y$ was common. It preserves the interaction with $Y$ in the joint weight, the two identical field terms jointly, and all expanded interior interactions by (3) of the lower bound. Only cut bonds at the selected boundary can cost weight, at most $4d\\beta\\zeta N$ in total log weight. Conditional on $Y$ and the inner spins the operation is an involution. Hence\n$$\n             \\Pr(\\sigma\\in H,\\ Y\\in G)\\ge (q/2)e^{-4d\\beta\\zeta N}.\n$$\nRestoring the actual incoming law costs at most the preceding domination factor on $G$. Choose $4d\\beta\\zeta<\\xi$. The claimed pointwise domination now holds off a set of probability $o(1)$. Otherwise take $H$ to be the points on which it fails along a subsequence of equilibrium masses at least some fixed $q>0$, contradicting the last estimate. This proves the induction. At $j=1$ the entire interior is refreshed conditional on $Y$, so the same domination actually holds on all of $D$ after the sweep, by the induction hypothesis on $Y$.\n\n### 2.2. Comparison to single-site updates\n\nAny two sweep outputs have overlap at least $\\tfrac12 e^{-k\\xi N}$ for large $n$, by intersection of the preceding high-probability sets. The uniform random-scan block kernel raised to power $k-1$ includes the prescribed sweep with fixed positive probability. Its action contracts oscillation by a factor at most $1-c_k e^{-k\\xi N}$ by coupling on the common mass. Applying this to eigenfunctions gives a random-scan block spectral gap at least $c'_k e^{-k\\xi N}$.\n\nThe inverse single-site gap within each block, uniformly in its frozen spins, is at most a polynomial in $n$ times $e^{C L_j}$, where $L_j$ is the maximum number of cut edges in a linear ordering of that block. Indeed change the sites of one configuration to those of another in order. At a path step use the complementary configuration formed by putting the old values on the updated prefix and the new values elsewhere. The two input configurations can be recovered from the current and complementary ones at fixed step. Their weight product divided by that of these latter two is at most $e^{2\\beta L_j}$ since only internal edges crossing the prefix matter. Telescoping differences of functions, using Cauchy–Schwarz and summing the complementary weight proves the bound, since each single-site flip rate is bounded below for $h\\le1$.\n\nThere are orderings with $\\max_j L_j/N$ arbitrarily small by choosing $k$ large, uniformly for $b$ close to $b_*$. Order by projection onto a direction not normal to any facet of the crystal. Only countably many directions are excluded. The cut edges lie in a fixed-width lattice strip around the cutting hyperplane. Thicken their endpoints into unit cubes. Upon rescaling, their volume is bounded by $C/n$ times the largest parallel section area of a shell of thickness $O(1/k+1/n)$ about a homothetic copy of $W_1$ of bounded scale. These areas tend uniformly to zero as the thickness goes to zero. Otherwise pass to limits of scale and plane offset, translate sections to a common plane and use bounded convergence off the limiting intersection of that plane with the crystal boundary. This intersection has zero plane area by convexity and our direction choice, also at scale zero.\n\nThe block Dirichlet form is an average of conditional variances. Applying the within-block bounds to it gives (U2) by first taking $k$ large, then $\\xi$ small. In particular for any $\\varepsilon'>\\varepsilon$ the distance to equilibrium after time $e^{\\varepsilon' N}$ is smaller than $e^{-C N}$ for every fixed $C$, uniformly in the initial state. This follows from $L^2$ contraction since the minimum stationary mass is at least $e^{-O(n^d)}$.`)",
+      "returned_utc": "2026-12-23T18:43:34.609Z",
+      "output": "[no text returned]"
+    },
+    {
+      "time_utc": "2026-12-23T18:43:56.010Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2688",
+      "input": "await eval(load(\"sh\"))(\"sed -n '18,51p' /work/ising87/upper/upper.md; date\",2050)",
+      "returned_utc": "2026-12-23T18:43:56.040Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:44:15.008Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2692",
+      "input": "text([load(\"magpath\"),load(\"fitpath\")]);text(await tools.exec_command({cmd:`date; ls -l /work/ising87/upper; wc -l /work/ising87/upper/upper.md; command -v python3.11`}))",
+      "returned_utc": "2026-12-23T18:44:15.168Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:44:55.917Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1546",
+      "input": "await eval(load(\"up87write\"))(\"upper.md\",String.raw`## 3. A plus region with a moving boundary\n\nFix $b$ as obtained in (U2) and choose $v_0$ strictly between $V$ and $b^d$. For a domain $D$ with\n$$\n               D_{b-\\omega}\\subseteq D\\subseteq D_{b+\\omega},\n                                                                  \\tag{U3}\n$$\nincluding arbitrary choices in the intervening layer, write\n$$\n        G_D=\\{z(\\sigma,D)\\ge v_0\\},\\qquad \\widehat\\pi_D=\\pi_D(\\cdot\\mid G_D).\n$$\nAll statements are invariant under joint translation. We will take the fixed positive width $\\omega$ sufficiently small depending on the accuracies needed. By (U1),\n$$\n       \\pi_{D_b}(G_{D_b})\\ge \\exp[-(U(b^d)+o(1))N]\n                              \\ge e^{-E_* N}.                   \\tag{U4}\n$$\nThe second inequality uses $U(b^d)<E_*$.\n\nHere are two estimates on $\\widehat\\pi_D$, uniform in (U3).\n\n**Concentration.** Given any $\\delta>0$, for small enough $\\omega$,\n$$\n          \\widehat\\pi_D\\{z(\\sigma,D)\\le b^d-\\delta\\}\\le e^{-cN}.    \\tag{U5}\n$$\nIn particular the probability of being within one flip of leaving $G_D$ is exponentially small.\n\nTo prove this, use the zero-field minus measures first. Couple the configurations increasingly under domain enlargement by conditioning the added sites to be minus. Since the contribution from the varying shell is bounded in absolute value by $C\\omega+o(1)$, the zero-field tail at $v$ is at most the tail in the larger crystal at $v-C\\omega-o(1)$ and at least that in the smaller at $v+C\\omega+o(1)$. By §1 the logarithmic upper bound for the former divided by $N$ tends to at most $-Fv^{(d-1)/d}$ as $\\omega\\downarrow0$, for $v\\in[v_0,b^d]$. The lower bound tends to at least this same number for $v<b^d$, by use of a slightly larger open threshold. The bounds hold uniformly in the intervening domains, taking the limit in $n$ first. To tilt by $e^{\\beta m(hn)Nz}$, partition $[v_0,b^d-\\delta]$ into small fixed intervals and use the tail estimate at each left endpoint. This gives logarithmic upper bound $-\\inf_{v_0\\le v\\le b^d-\\delta} U(v)$ for the unnormalized numerator after sending the width and mesh to zero. For the denominator use just the tail at any $v\\in(v_0,b^d)$ and let $v\\uparrow b^d$ to get a lower bound $-U(b^d)$. Since $U$ is strictly decreasing above $V$, we have (U5) for sufficiently small fixed $\\omega$.\n\n**Typical pairs.** Take independent $\\sigma,\\eta$ at $\\widehat\\pi_D$, and mark all disagreement edges within $D$. Given $\\kappa>0$, choose $a$ large enough, then $\\omega$ small enough. Except on a set of probability at most $e^{-cN}$,\n1. in either configuration, for every coordinate half-space $H$,\n$$\n       |z(s,D\\cap H)-n^{-d}\\#(D\\cap H)|\\le\\kappa,                 \\tag{U6}\n$$\nwhere $\\#$ counts lattice sites, and\n2. at most $\\kappa n^d$ vertices belong to open components of maximum-norm diameter at least $2a$.\n\nHere is a compactness proof of these exponential estimates. Take $\\omega\\to0$ along a hypothetical sequence of failures of the bound, choosing $n$ arbitrarily large at each fixed width. By (U5), for every fixed accuracy in the total excess, after decreasing the width the event of a deficit beyond that accuracy already has probability at most $e^{-cN}$, uniformly in the domain. More precisely, for an accuracy $1/j$ choose widths small enough for (U5) at this accuracy and, if the desired conclusion fails, choose such a width with no positive exponential rate for the exceptional probability. One can then choose $n$ arbitrarily large there with the exception still having probability at least $e^{-N}$ after enforcing (U5) for both samples. This gives a sequence of putative exceptions with both excesses at least $b^d-o(1)$.\n\nFor the spin pair, the conditioned measure has density at most $e^{O(N)}$ relative to the product of ordinary zero-field minus laws on $D$. This follows by the same denominator lower bound just used, for any fixed $v\\in(v_0,b^d)$, and the bounded field tilt on the surface scale. For empirical pair measures over $D$, the single-site argument of (9) in [the lower bound](proof.md) applies also to the pair. Test a resampling of either replica against cylinder indicators involving both, independent of the bit being resampled. The fraction of sites too close to the boundary for any fixed test tends to zero as $\\omega\\to0$, by (U3). Under the product zero-field law each fixed positive deviation of the averaged residual costs $e^{-c n^d}$ by splitting into residue classes. Thus we can choose exceptional samples along the sequence on which all these countably many empirical identities hold in the limit, using a diagonal choice of $n$.\n\nIn the same choice we can replace the empirical average of each fixed local marked event by that of its conditional probability given the spins, with vanishing error. Indeed the markings use independent uniforms, and disjoint neighborhoods are conditionally independent, giving the same volume-order concentration. Every limit of the empirical spin-pair measures is a Gibbs state for the two copies with no coupling. It is stochastically dominated by $\\mu_+\\otimes\\mu_+$ by finite-volume comparison with plus boundaries. Both spin means are at least $m$ by the total excess condition, hence both equal $m$. The domination forces equality of the entire pair law by a monotone coupling.\n\nThe same empirical argument on either part of a coordinate cut gives a Gibbs limit when its limiting volume is positive. For a varying cut first pass to a limiting offset in rescaled coordinates and approximate it with fixed rational offsets. Each limiting mean is at most $m$, so the total mean forces equality on both parts, which proves (U6). A part of vanishing volume contributes $o(1)$ deterministically. Finally every site in a component as in part 2 connects to distance $a$. The limiting fraction connecting that far is at most $\\rho_a$, now using spin reversal and §2 of the lower bound. Choose $a$ with $b^d\\rho_a<\\kappa/2$ to rule out the other exception as well. This contradiction proves both estimates.\n\n## 4. Relaxation of typical plus samples\n\nReject updates leaving $G_D$ and let $\\mathcal E_D$ be the resulting Dirichlet form with stationary law $\\widehat\\pi_D$. For each fixed $\\varepsilon>0$, by taking $\\omega$ sufficiently small, we have\n$$\n \\operatorname{Var}_{\\widehat\\pi_D}(f)\n       \\le e^{\\varepsilon N}\\mathcal E_D(f)\n                        +e^{-cN}\\|f\\|_\\infty^2                   \\tag{U7}\n$$\nuniformly in (U3). We prove this by exchanging a typical pair along a path. Unlike the full gap in (U2), it suffices to discard an exponentially small fraction of pairs.\n\nEnclose all domains in a fixed rescaled cube $[-L,L]^d$. Fix a small $\\ell>0$. Divide the cube into slabs perpendicular to the first axis, of width between $\\ell$ and $2\\ell$, allowing each internal dividing plane to vary in its own band of width $\\ell/4$ about its initial position (the initial widths can be chosen in the middle of the indicated range). Use lattice planes between consecutive layers. Take $\\kappa$ small depending on $\\ell$, and use §3 for $a,\\omega$. Work with a typical marked pair from that section.\n\nFor every band choose a dividing plane crossing at most $C(\\kappa/\\ell)N$ open edges of components of diameter at least $2a$, by averaging over the possible planes. Delete the marks of these crossing open edges for all the chosen planes, recording them. Their total number is at most $C\\kappa\\ell^{-2}N$. The components in the remaining disagreement graph, including isolates, can each be assigned to a slab so as to lie within $2a$ lattice units of it. Indeed the originally large components have been cut at each plane and the others were already small. Assign using the least first coordinate of the component. Use deterministic choices in ties.\n\nSwap the two replicas on these components, one site at a time, in order of assigned slabs from left to right. Within a slab use increasing second coordinate with a fixed tie rule. The current two configurations both remain in $G_D$ throughout. Between slabs, the exchanged part agrees on disagreements with a coordinate half-space up to $O(aN)$ sites. By (U6) the combined prefix and complementary suffix have excess at least $b^d-2\\kappa-O(\\omega)-o(1)$. During a slab at most $C\\ell n^d+O(aN)$ additional sites are modified. Take $\\ell$, then $\\kappa,\\omega$ sufficiently small for the fixed positive margin $b^d-v_0$.\n\nFor completeness we bound the path congestion including the marks. At a path step let $s,t$ be the current first and second configurations. In addition to the recorded seam edges, erase the remaining open marks crossing between the swapped and unswapped vertices. These additional edges are confined to the current slab enlarged by $2a$, in a fixed-width strip of lattice layers about the current second coordinate. There are at most $C\\ell N+o(N)$ possible positions, since the first and second axes differ. Denote the retained open set by $\\omega'$.\n\n* The pair $s,t$ with marks $\\omega'$ is admissible. Relative to its joint marked weight the original weight is at most\n$$\n                     \\exp\\{C(\\ell+\\kappa\\ell^{-2})N+o(N)\\}.\n$$\nIndeed $D$ as a domain is unchanged and so is the disagreement set. In expansion (3) the closed term is independent of orientation. Each erased open edge gives just the extra factor $e^{2\\beta}-1$. The common exterior spins are minus, and the sum of the two field energies is unchanged.\n* The original marked pair is recovered from $s,t,\\omega'$, the plane locations, the two erased edge sets and the step index. Restore the seam-deleted graph by adding back the second erased set. This gives the assigned slabs and site order, hence the swaps to reverse. Then restore the first erased set. The choices of positions of the planes, slab, current layer and step index are polynomial in $n$ at fixed $\\ell$. Given these, the second erased set has at most $2^{C\\ell N+o(N)}$ choices. There are at most $C\\ell^{-1}N$ potential positions on the seams for the first erased set. By the binomial bound the logarithm of its number of choices divided by $N$ tends to zero as $\\kappa\\downarrow0$ at fixed $\\ell$.\n\nThus for any fixed directed flip of the first configuration, the sum of original marked weights using it is bounded by the stationary weight of its starting state times $e^{\\varepsilon N/2}$ for sufficiently small $\\ell$, then $\\kappa,\\omega$ and large $n$. In fact after summing the data just counted, sum over all compatible current marks and all second configurations. The former have conditional probabilities summing to one, and the latter have total stationary probability one. Telescoping $f$ along the first configuration's path, Cauchy–Schwarz costs at most the polynomial path length. Every used flip rate is bounded away from zero. Applying this comparison to half the squared difference of two independent copies proves (U7), including the indicated error for the discarded pairs.\n\n**Consequence.** For any fixed $\\delta>0$, choose (U7) with $\\varepsilon<\\delta$ and the corresponding small $\\omega$. Uniformly for initial laws bounded by $C_0\\widehat\\pi_D$ for a fixed $C_0$, the ordinary dynamics in $D$ with minus exterior after time $T=e^{\\delta N}$ is within $e^{-cN}$ in total variation of $\\widehat\\pi_D$, provided $\\delta$ is smaller than the exponent in the one-flip boundary estimate of (U5). The latter exponent can be fixed first at a fixed positive margin above $v_0$, independently of the subsequent shrinking of $\\omega$. For the rejecting process the density remains bounded by $C_0$, and its variance has derivative minus twice the Dirichlet form. Applying (U7) to the evolving density gives the conclusion for this process by integration. A rejection during $[0,T]$ has probability at most $C_0 T\\#D$ times the stationary one-flip boundary probability by stationarity and comparison of starting laws. This proves the consequence for the ordinary process.`,true)",
+      "returned_utc": "2026-12-23T18:44:55.960Z",
+      "output": "[no text returned]"
+    },
+    {
+      "time_utc": "2026-12-23T18:46:40.707Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1548",
+      "input": "await eval(load(\"up87write\"))(\"upper.md\",String.raw`## 5. Reliable propagation\n\nIt suffices first to prove the theorem at time $t=e^{\\lambda N}$, for fixed $\\lambda>E_* /(d+1)$. Choose $s>0$ small enough that\n$$\n                          (d+1)(\\lambda-s)>E_* .\n$$\nUse (U2) with $\\varepsilon<s$ and fix the resulting $b$ and some $v_0$ as in §3. Choose a growth time exponent $0<\\delta<s$ as in the consequence of §4. In particular the growth time may have much smaller exponent than the nucleation trial time. We may prescribe an arbitrarily small fixed accuracy $\\kappa_0>0$ in (U5) for $D_b$.\n\nUse translates of $D_b$ centered at the sublattice $a_n\\mathbb Z^d$, $a_n=\\lfloor\\alpha n\\rfloor$ with small fixed $\\alpha>0$. We call the subscripts of these centers their indices, and use all successor shifts $v\\in\\{-2,-1,0,1,2\\}^d$, including zero. For each such shift the original and shifted domains, and their union and intersection, lie between $D_{b-\\omega}$ and $D_{b+\\omega}$ around the original center for small enough $\\alpha$. This follows by the inscribed-ball property of the crystal and the bounded discretization error. Connect the domains by adding all missing sites then removing surplus ones, one at a time. Every intermediate domain obeys (U3).\n\nOn this deterministic route run ordinary dynamics in the current domain for time $T=e^{\\delta N}$ before the first change and after each change, adding sites at minus and discarding removed sites. Pad the route with unchanged steps so that all shifts have the same total duration $S=(\\lceil C n^d\\rceil+1)T$ with fixed sufficiently large $C$. All spins outside the current domain are kept minus for this auxiliary evolution. Under the graphical coupling a true process initially dominating this one continues to do so.\n\nFor an initial law bounded by a fixed constant times $\\widehat\\pi_{D_b}$, the output at each target is within $e^{-cN}$ of its translated conditioned law. Here are details of the comparison at a single change. Transfer $\\widehat\\pi_D$ by inserting one minus site or dropping one site. Except for mass $e^{-cN}$ the new configuration lies in $G_{D'}$ by (U5), because $z$ changes by $O(n^{-d})$. On this event its measure is bounded by a fixed constant times $\\widehat\\pi_{D'}$. Indeed, using unnormalized Gibbs weights relative to all minus, corresponding weights differ by bounded factors by finite energy and have at most two preimages. The same argument applies from $D'$ to $D$, including the bound on mass lost, so the two restricted normalizers have bounded ratio. Normalize the transferred good part and apply §4. Transition kernels do not increase total variation distance, so adding the errors of the polynomially many steps proves the output claim.\n\nFor a small fixed $p>0$, there is an increasing set of good seed configurations on $D_b$ with the following properties:\n* Its $\\widehat\\pi_{D_b}$ probability is at least $1-p/2$.\n* Every good configuration has $z(\\sigma,D_b)\\ge b^d-\\kappa_0$.\n* Starting in any good configuration, for each shift the auxiliary output is good at the translated center with probability at least $1-p$.\n\nTo prove this, put $q=p/2$, let $m_0=5^d$ count the shifts and let $B_0$ be the event of violating the second requirement. Given $B_j$, take $B_{j+1}$ to be $B_0$ together with the states for which at least one shift has probability greater than $p$ of output in the translated $B_j$. These sets are decreasing in the spin order by attractiveness, and increasing in $j$. For large $n$, $B_0$ has conditioned probability less than $q/2$. If $B_j$ has probability at most $q$ then, for each shift, its set of offending starting states has probability less than $q/(2m_0)$. Otherwise start the auxiliary process conditioned on that set. Its input density bound $2m_0/q$ is fixed, so the output probability of $B_j$ is at most $q+e^{-cN}<p$, a contradiction. This proves the induction and the complement of the eventual fixed point has all required properties. The choice of $n$ here may depend on $p,\\kappa_0$, and the constants in the route, but is independent of the iteration index.\n\n## 6. Nucleation trials and arrival\n\nUse $K=\\lfloor t/S\\rfloor$ growth steps. Thus $\\log K=(\\lambda-\\delta+o(1))N$. A seed trial runs pure minus-boundary dynamics in a translated $D_b$ from all minus, over $J=\\lceil e^{sN}/S\\rceil$ steps. It finishes good with probability at least $\\tfrac12 e^{-E_*N}$ by (U2), (U4) and §5 for small $p$. During the first $\\lfloor K/2\\rfloor$ steps use disjoint such intervals of $J$ steps, each with simultaneous trials at indices of maximum norm at most $\\lfloor K/8\\rfloor$ on a sufficiently spaced fixed sublattice of indices. The trial boxes in each interval are disjoint. The trials use disjoint Poisson clocks or time increments, hence are independent. Their number is bounded below by\n$$\n c K^d\\lfloor K/(2J)\\rfloor\n          =\\exp\\{[d(\\lambda-\\delta)+\\lambda-s+o(1)]N\\}.\n$$\nBy the choice of $s$ the exponent exceeds $E_*$. With probability tending to one there is a success. Use the first successful time and a deterministic tie rule. The true infinite system is good at the selected center by monotonicity. The future update randomness is fresh.\n\nWe include the propagation argument to avoid accumulating errors by a union bound along an exponential number of time steps. Suppose the selected index is $x$ and $H$ steps remain until step $K$. Write $H=2l$ or $2l+1$. Choose a deterministic path of indices $g_0=x,\\ldots,g_{2l}=0$ with coordinate increments of absolute value at most one, possible since $H\\ge K/2$ and $\\|x\\|_\\infty\\le K/8$. Use the square of vertices $(i,j)\\in\\{0,\\ldots,l\\}^2$ directed east and north. Assign vertex $(i,j)$ to index\n$$\n                       g_{i+j}+(i-j)e_1\n$$\nat time step $i+j$ after selection. Both outgoing moves are allowable shifts. Declare a vertex failed if the true system there is good and one of its outgoing auxiliary moves, started from its actual local state with the same future update randomness, fails to give a good target. Thus any path from the initial corner using only edges with nonfailed tails carries goodness to its end.\n\nGiven the history through a level, each failure probability on that level is at most $2p$. The events for vertices sufficiently separated on a level are conditionally independent since their auxiliary evolutions use disjoint sets of clocks and uniforms. There is a fixed $b_0$ independent of $l,n,p$ such that from any $r$ vertices on a level we can select at least $r/b_0$ with this separation, by taking a residue class of $i$. Successive conditioning therefore bounds the probability that any specified $r$ vertices across the square all fail by $(2p)^{r/b_0}$.\n\nIf the final corner is unreachable, color the reached vertices black and the others white. Regard vertices as centers of unit tiles. Orient each internal tile edge separating colors with black on its left. There is a directed interface trail from the bottom or right boundary to the top or left boundary. Indeed the oriented edges balance at interior junctions. Along the boundary arc from the initial to final corner via bottom and right there is one more black-to-white than white-to-black transition, hence one more entering than exiting interface. Pair incoming and outgoing edges at each interior junction to obtain the trail without repeated edges.\n\nAt least half of this trail's steps go up or left, since the final value of $y-x$ is greater than its initial value in planar coordinates. Each such step crosses an east or north edge from black to white, whose tail must have failed. A tail accounts for at most two steps. A trail of length $r$ therefore requires at least $r/4$ distinct failures. There are at most $C(r+1)4^r$ candidate trails of that length: the starting value of $x-y$ is at most $r$ and the starting point lies on one of two sides. Hence the probability of nonarrival is at most\n$$\n                   \\sum_{r\\ge1}C(r+1)4^r(2p)^{r/(4b_0)},\n$$\nwhich tends to zero as $p\\downarrow0$, uniformly in square size. If there is one remaining step, use the zero shift with failure probability at most $p$.\n\nAt time $KS$ the system is thus good at index zero with probability tending to one in the successive limits $n\\to\\infty$ then $p\\downarrow0$. Its law is translation invariant, so the expected spin equals the expectation of the spatial average on $D_b$. Goodness bounds this average below by\n$$\n                   -m+2m\\,(b^d-\\kappa_0)/(b^d+o(1)).\n$$\nLetting $\\kappa_0\\downarrow0$ gives a lower limit of $m$, also at all later times by attractiveness from all minus. The infinite-volume process is stochastically bounded above by the equilibrium plus state at field $h$ (the maximal Gibbs state, which is stationary). As $h\\downarrow0$ that state converges to $\\mu_+$ by monotonicity and the Gibbs conditionals. Stationarity follows also by first taking the finite plus boxes in equilibrium and using finite propagation as in §7 of the lower bound. Therefore every limit is below $\\mu_+$ with identical one-site means, forcing equality by monotone coupling. Choosing $\\lambda$ strictly between the threshold and the liminf in the theorem concludes the proof.`,true)\nawait eval(load('bhcmd'))(`cd /work/ising87/upper && python3 -IB - <<'PY'\np='upper.md';s=open(p).read().replace('\\\\n## 3.','\\\\n\\\\n## 3.').replace('\\\\n## 5.','\\\\n\\\\n## 5.').replace('with the following properties:', 'satisfying the following three properties.').replace('of that length: the starting value','of that length, since the starting value');open(p,'w').write(s)\nPY\nshasum -a 256 upper.md && wc -w upper.md`)",
+      "returned_utc": "2026-12-23T18:46:40.809Z",
+      "output": "b28be40d48939c4658131b93b5ea6e262402a1ee7e95dee23dc8db5dab967621  upper.md\n    5204 upper.md"
+    },
+    {
+      "time_utc": "2026-12-23T18:46:51.306Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1551",
+      "input": "await eval(load('bhcmd'))(\"cat /work/ising87/upper/upper.md\")",
+      "returned_utc": "2026-12-23T18:46:51.328Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:47:04.653Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2709",
+      "input": "await eval(load('sh'))(`sed -n '76,123p;155,175p' /work/ising87/upper/upper.md`,2350)",
+      "returned_utc": "2026-12-23T18:47:04.694Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:47:43.544Z",
+      "speaker": "hmf_review",
+      "event": "exec",
+      "ref": "hmf_review.1372",
+      "input": "text((await tools.exec_command({cmd:\"ls -l /work/physics-special/pc90687; ls -l /work/physics-special/profile87\"})).output)",
+      "returned_utc": "2026-12-23T18:47:43.612Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:48:18.470Z",
+      "speaker": "rods",
+      "event": "commentary",
+      "ref": "rods.1552",
+      "text": "Ich prüfe die obere Schranke für PC‑90687 noch einmal. Besonders wichtig sind die Richtung der beiden Kopplungen und die Frage, ob der Beweis auch für Wulff‑Körper mit flachen Seiten gilt."
+    },
+    {
+      "time_utc": "2026-12-23T18:48:21.147Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1553",
+      "input": "text(load(\"bhcmd\"));text(load(\"up87write\"));text(load(\"gb9090687\")?.[0]?.body)",
+      "returned_utc": "2026-12-23T18:48:21.173Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:48:24.542Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1554",
+      "input": "store(\"r87\",`async(cmd,opts={})=>await eval(load('bhcmd'))(\"cd /work/ising87 && \"+cmd,opts)`); await eval(load(\"r87\"))(\"ls upper solution && sed -n '1,95p' upper/upper.md\")",
+      "returned_utc": "2026-12-23T18:48:24.586Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:48:26.637Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1555",
+      "input": "await eval(load(\"r87\"))(\"sed -n '95,250p' upper/upper.md\")",
+      "returned_utc": "2026-12-23T18:48:26.658Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:48:31.770Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1556",
+      "input": "await eval(load(\"r87\"))(\"cat solution/README.md solution/log.md && sed -n '1,115p' solution/proof.md\")",
+      "returned_utc": "2026-12-23T18:48:31.806Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:48:35.876Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1557",
+      "input": "text((await tools.web__run({find:[{ref_id:\"https://www.numdam.org/item/AIHPB_2001__37_6_643_0.pdf\",pattern:\"boundary conditions\"},{ref_id:\"https://www.numdam.org/item/AIHPB_2001__37_6_643_0.pdf\",pattern:\"THEOREM 1.3\"}],response_length:\"short\"})))",
+      "returned_utc": "2026-12-23T18:48:37.517Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:48:39.970Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1558",
+      "input": "let res=await tools.web__run({open:[{ref_id:\"turn1043view0\",lineno:370}],response_length:\"short\"}); text(res)",
+      "returned_utc": "2026-12-23T18:48:41.207Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:48:46.451Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1559",
+      "input": "let res=await tools.web__run({screenshot:[{ref_id:\"turn1043view0\",pageno:8},{ref_id:\"turn1043view0\",pageno:14}],response_length:\"short\"}); for(let b of res.content)if(b.type===\"image\")image(b)",
+      "returned_utc": "2026-12-23T18:48:49.087Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:48:52.167Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1560",
+      "input": "let res=await tools.web__run({screenshot:[{ref_id:\"turn1043view0\",pageno:8},{ref_id:\"turn1043view0\",pageno:14}],response_length:\"short\"}); text(Object.keys(res));for(let b of Array.isArray(res)?res:[])if(b.type===\"image\")image(b)",
+      "returned_utc": "2026-12-23T18:48:53.531Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:48:56.102Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1561",
+      "input": "text((await tools.web__run({screenshot:[{ref_id:\"turn1043view0\",pageno:8}]})).slice(0,400))",
+      "returned_utc": "2026-12-23T18:48:57.898Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:49:11.292Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1563",
+      "input": "let res=await tools.web__run({open:[{ref_id:\"turn1043view0\",lineno:934}],response_length:\"short\"}); text(res.slice(res.indexOf('L925'),res.indexOf('L977')));await eval(load(\"r87\"))(\"cat solution/check.py\")",
+      "returned_utc": "2026-12-23T18:49:12.652Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:49:30.716Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1564",
+      "input": "store(\"ed87\",`async(file,diffs)=>{let path=\"/work/ising87/upper/\"+file;let input=(await tools.exec_command({cmd:\"cat \"+path,max_output_tokens:50000})).output;for(let [s,t] of diffs){if(!input.includes(s))throw Error(s);input=input.replace(s,()=>t)}await eval(load(\"up87write\"))(file,input)}`);let r=String.raw;await eval(load(\"ed87\"))(\"upper.md\",[\n[\"BGW state the sharp upper bound for the pure model with additional temperature hypotheses.\",r`BGW, Theorem 1.1.1, give a quantitatively stronger low-temperature theorem for the pure model, comparing even observables on growing boxes with their field-$h$ equilibrium expectations.`],\n[\"Equivalently, on $D_b$ use ordinary minus exterior.\",r`Equivalently, on $D_b$ use ordinary minus exterior. To check the boundary convention see Cerf–Pisztora pp. 651 and 657, with the maximum-norm distance explicit on p. 657. A lattice site strictly inside the open set has all neighbors at distance strictly less than $1/n$ from the set. Thus every inner vertex boundary site of the discretization lies outside the open set at distance less than $1/n$ from its surface, and receives its prescribed color.`],\n[\"For $\\\\sigma$, dominate its inner boundary by all plus. The equilibrium $Y$ law is dominated by that under $\\\\pi$ with $D_{r_{j-1}}$ pinned plus, by monotonicity. Updating with those larger boundaries produces exactly this latter law on the block.\",r`For $\\sigma$, holding $Y$ fixed, replacing the inner boundary by all plus increases the conditional block law in stochastic order. Next increase the law of $Y$ from the equilibrium marginal to the marginal under $\\pi$ with $D_{r_{j-1}}$ pinned plus. This is an increase by monotonicity, and the block law given the inner plus boundary is increasing in $Y$. Updating with these larger boundaries produces exactly the block marginal under $\\pi$ with $D_{r_{j-1}}$ pinned plus.`],\n[\"by their conditional Gibbs distributions.\",r`since the latter has the smallest possible boundary and a smaller field.`],\n[\"with disjoint inner vertex boundaries, each of size $O(N)$.\",r`with disjoint sets of sites on the outer side adjacent to the cut, each set of size $O(N)$. Call these the cut boundaries.`],\n[\"Use buffer width $a$ in maximum-norm distance from the outer part's inner vertex boundary.\",r`Use buffer width $a$ in maximum-norm distance from the cut boundary.`],\n[\"Only countably many directions are excluded.\",\"Only countably many directions are excluded, since distinct facets have disjoint relative interiors of positive area on a surface of finite area.\"],\n[\"This intersection has zero plane area by convexity and our direction choice, also at scale zero.\",r`A plane intersecting the interior meets the boundary only on the relative boundary of its convex section, of zero plane area. A supporting plane with positive section area would define a facet. The limiting intersection therefore has zero plane area in every case, also at scale zero.`],\n[\"One can then choose $n$ arbitrarily large there with the exception still having probability at least $e^{-N}$ after enforcing (U5) for both samples.\",r`If $c_j$ is the exponent in (U5) at this accuracy, one can take $n$ arbitrarily large there with exceptional probability at least $e^{-\\min(c_j,1)N/2}$. After enforcing the total-excess requirement for both samples the exception still has probability at least $e^{-N}$.`],\n])",
+      "returned_utc": "2026-12-23T18:49:30.777Z",
+      "output": "[no text returned]"
+    },
+    {
+      "time_utc": "2026-12-23T18:49:33.966Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1565",
+      "input": "let res=await tools.web__run({open:[{ref_id:\"turn1043view0\",lineno:296}],response_length:\"short\"}); text(res.slice(res.indexOf('L266'),res.indexOf('L311')))",
+      "returned_utc": "2026-12-23T18:49:35.270Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:50:06.506Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1566",
+      "input": "await eval(load(\"up87write\"))(\"check_upper.py\",String.raw`\n\"\"\"Exact finite checks of the marked path encoding and directed interface in upper.md.\"\"\"\nfrom itertools import combinations, product\n\n\ndef require(test):\n    if not test:\n        raise ArithmeticError(\"check failed\")\n\n\nsites = tuple(product(range(3), range(2)))\nedges = tuple((u, v) for u, v in combinations(sites, 2)\n              if sum(abs(i-j) for i, j in zip(u, v)) == 1)\n\n\ndef components(disagree, marks):\n    left = set(disagree)\n    while left:\n        piece = {left.pop()}\n        while True:\n            bigger = piece | {v for e in marks if piece.intersection(e) for v in e}\n            if bigger == piece:\n                break\n            piece = bigger\n        left.difference_update(piece)\n        yield piece\n\n\ndef order(disagree, marks, cut):\n    labels = {}\n    for piece in components(disagree, marks):\n        for v in piece:\n            labels[v] = (min(piece)[0] > cut, v[1], v[0])\n    return sorted(disagree, key=labels.get)\n\n\ndef eligible(s, t):\n    return {e for e in edges if all(s[v] != t[v] for v in e) and s[e[0]] == s[e[1]]}\n\n\ndef exponent(s, t, marks):\n    # beta = 2 log(2), both fields 1. Marked weight is 2**exponent * 15**len(marks).\n    possible = eligible(s, t)\n    require(marks <= possible)\n    return sum(sum(f.values()) + sum(f[u]*f[v] for u, v in edges)\n               for f in (s, t)) - 4*len(possible)\n\n\ndef exchange(s, t, prefix):\n    return {v: t[v] if v in prefix else s[v] for v in sites}\n\n\ndef check_paths():\n    count = both = 0\n    samples = [dict(zip(sites, values)) for values in product((-1, 1), repeat=len(sites))]\n    for s, t in product(samples, repeat=2):\n        disagree = {v for v in sites if s[v] != t[v]}\n        possible = sorted(eligible(s, t))\n        for bits in product((False, True), repeat=len(possible)):\n            marks = {e for e, bit in zip(possible, bits) if bit}\n            large = set()\n            for piece in components(disagree, marks):\n                # On this patch diameter >= 2 means spanning the three columns.\n                if max(piece)[0]-min(piece)[0] == 2:\n                    large.update(piece)\n            for cut in (0, 1):\n                seams = {(u, v) for u, v in marks if u in large and u[0] <= cut < v[0]}\n                path = order(disagree, marks-seams, cut)\n                for k in range(len(path)):\n                    before = set(path[:k])\n                    x, y = exchange(s, t, before), exchange(t, s, before)\n                    moving = {(u, v) for u, v in marks-seams if (u in before) != (v in before)}\n                    kept = marks-seams-moving\n                    require(exponent(x, y, kept) == exponent(s, t, marks))\n                    recovered = order({v for v in sites if x[v] != y[v]}, kept | moving, cut)\n                    require(exchange(x, y, recovered[:k]) == s)\n                    require(exchange(y, x, recovered[:k]) == t)\n                    require(kept | moving | seams == marks)\n                    count += 1\n                    both += bool(seams and moving)\n    require(both > 0)\n    print(\"Marked path steps, including steps with both deletions:\", count, both)\n\n\ndef check_interfaces():\n    # Tile (i,j) has bottom-left corner (i,j). All black and white assignments\n    # with opposite corner colors are tested, including nonreachable ones.\n    n = 4\n    tiles = list(product(range(n), repeat=2))\n    count = 0\n    for bits in product((False, True), repeat=len(tiles)-2):\n        black = {tiles[0]} | {u for u, b in zip(tiles[1:-1], bits) if b}\n        graph = {}\n        for i, j in tiles:\n            for a, b in ((1, 0), (0, 1)):\n                if i+a == n or j+b == n or ((i, j) in black) == ((i+a, j+b) in black):\n                    continue\n                u, v = (i+a, j+b), (i+1, j+1)\n                if (a == 0) == ((i, j) in black):\n                    u, v = v, u\n                graph.setdefault(u, []).append((v, (i, j)))\n        found = False\n        for start in list(graph):\n            if start[1] and start[0] != n:\n                continue\n            x, y = start\n            length = 0\n            tails = set()\n            while graph.get((x, y)):\n                (a, b), tail = graph[(x, y)].pop()\n                if a < x or b > y:\n                    require(tail in black)\n                    tails.add(tail)\n                length += 1\n                x, y = a, b\n            if x == 0 or y == n:\n                require(length <= 4*len(tails) and length >= start[0]-start[1])\n                found = True\n                break\n        require(found)\n        count += 1\n    print(\"Directed-interface colorings checked:\", count)\n\n\nif __name__ == \"__main__\":\n    check_paths()\n    check_interfaces()\n`)\nawait eval(load(\"r87\"))(\"cd upper && python3 -I -B check_upper.py | tee results_upper.txt && shasum -a 256 *\")",
+      "returned_utc": "2026-12-23T18:50:07.675Z",
+      "output": "[recorded result excerpt]\nMarked path steps, including steps with both deletions: 83976 3376\nDirected-interface colorings checked: 16384"
+    },
+    {
+      "time_utc": "2026-12-23T18:50:14.477Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1568",
+      "input": "await eval(load(\"r87\"))(\"cp solution/{README.md,log.md,proof.md,check.py,results.txt} upper/ && shasum -a 256 upper/* && date\")",
+      "returned_utc": "2026-12-23T18:50:14.528Z",
+      "output": "284d50fb34a5f5d3d7cdcd7a8813618a71906224c6ae3cec300a70e3580938e1  upper/README.md\n810c9700b2d7532f363f67ee4c9595620a111b64cf5ed8dfec536931fe8a1423  upper/check.py\n084c0b45f024021c3e65397f8694a3c1f9ed53cf520fbfdc42b48e660a8e9b30  upper/check_upper.py\n2ca46bfaef5990944f61ad3d78032417dc3d68e999b359a5ae6f207d0fcb6a60  upper/log.md\n5bccb98f5d2fdcd38576044c84e497857c2f526e4bfa8aca43382fcb963f3297  upper/proof.md\n9c731662e4f0358576ccb7fd7f527f336703ea6bb1a8d8cb634fccd3c371879d  upper/results.txt\na155ddb5e4261003685df2348fcab7150ee425c547838e4b8a85b07709f73a05  upper/results_upper.txt\nb45b172ab9470dc822f13a629a8c987552480f93edcd593123c02d6ee9b9ce3d  upper/upper.md\nWed Dec 23 19:50:14 CET 2026"
+    },
+    {
+      "time_utc": "2026-12-23T18:50:39.664Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1569",
+      "input": "let r=String.raw;await eval(load(\"ed87\"))(\"README.md\",[\n[\"# The nucleation lower bound for heat-bath Ising dynamics\",\"# The relaxation threshold for heat-bath Ising dynamics\"],\n[\"Proposed proof of the main task in\",\"Proposed proofs of the main task and extensions (a) and (b) in\"],\n[\"The [manuscript](proof.md) treats\",\"The [lower bound](proof.md) and [upper bound](upper.md) treat\"],\n[\"This gives the lower bound on the relaxation time. The manuscript makes no claim at equality or about higher terms in the small-field expansion.\",r`This gives the lower bound on the relaxation time. For the upper bound we obtain local convergence to $\\mu_+$ if $\\liminf_{h\\downarrow0} h^{d-1}\\log t$ is strictly greater than the same threshold, again for all $d\\ge3$ and $\\beta>\\beta_c$. We make no claim at equality or about the asymptotic expansion in powers of $h$ in extension (c).`],\n[\"in §1 of the manuscript.\",r`in §1 of the lower bound.\n\nFor the upper side we adapt the annular block strategy and nucleation and growth mechanism of [Bodineau, Graham and Wouts, §§5–6](https://arxiv.org/abs/1109.0449). Their low-temperature Theorem 1.1.1 is quantitatively stronger, with error bounds of order $\\exp(-C_0/h)$ for every fixed $C_0>0$ on observables in growing boxes compared to field-$h$ equilibrium. We extend the qualitative local limit to the entire ordered regime. We exchange marked disagreement clusters to bound the spectral gap in a box just above critical size, then prove a weak Poincaré inequality in its plus phase by cutting and recording a small number of marks. This gives reliable propagation of suitable seeds while keeping the growth and nucleation times separate.`],\n[\"[finite checks](check.py) require\",\"[lower](check.py) and [upper](check_upper.py) finite checks require\"],\n[\"diff -u results.txt check.out\",\"diff -u results.txt check.out\\npython3 -I -B check_upper.py > check_upper.out\\ndiff -u results_upper.txt check_upper.out\"],\n[\"The comparison should be silent. The [saved output](results.txt)\",\"The comparisons should be silent. The [lower output](results.txt)\"],\n[\"All limiting conclusions rely\",\"The [upper output](results_upper.txt) checks recovery and weight comparison for the marked paths on the same patch and the orientation and length bound for separating trails on a four-by-four square. All limiting conclusions rely\"]\n]);await eval(load(\"up87write\"))(\"log.md\",String.raw`\n\n## Upper bound\n\n**Temperature range.** Inspected §§5–6 of Bodineau–Graham–Wouts. Their proof of spatial mixing uses low-temperature estimates on connected spins. Even though the equilibrium phase-partition hypotheses hold throughout the ordered regime, that alone does not give the needed block estimates. The target in extensions (a) and (b) only asks for convergence on fixed supports. This allows mixing estimates with arbitrarily small losses on the surface scale.\n\n**Equilibrium and blocks.** In a crystal just larger than critical the field-tilted rate still favors minus. This remains true in the annulus with an appropriate plus interior. Rechecked the boundary assignment in Cerf–Pisztora pp. 651 and 657. A sweep of increasingly inner blocks allows a comparison on a cut deep in a minus region of each newly sampled annulus. With the exterior distributed at equilibrium the disagreement connection argument still works there, uniformly in the conditional law of the inner boundary. The single-site comparison uses a direction avoiding all facet normals.\n\n**After nucleation.** Directly applying the same gap to a growing crystal would lose its excess over critical size. Instead restrict to samples above a volume threshold on the decreasing side of the rate. Typical pairs allow a path keeping both configurations above threshold while cutting very few marks. A weak Poincaré inequality suffices for input laws with bounded density. Move a domain one site at a time and convert the resulting sample estimates to a deterministic set of good seed configurations by a fixed point. Use a directed square to propagate without a union bound over the full travel time.\n\n**Finite checks.** Ran the two README comparisons with Python 3.9.6. In addition to the lower checks, 83,976 path steps passed, including 3,376 involving both kinds of erased marks. The directed-interface test passed for all 16,384 corner-constrained colorings of a four-by-four square.\n\n`,true)\nawait eval(load(\"r87\"))(\"cd upper && python3 --version && python3 -I -B check.py > ../repeat.out && diff -u results.txt ../repeat.out && python3 -I -B check_upper.py > ../repeat_upper.out && diff -u results_upper.txt ../repeat_upper.out && cat README.md && tail -n 19 log.md\")",
+      "returned_utc": "2026-12-23T18:50:41.104Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:50:48.687Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1571",
+      "input": "await eval(load(\"r87\"))(\"sed -n '115,250p' upper/proof.md\")",
+      "returned_utc": "2026-12-23T18:50:48.728Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:51:02.667Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1572",
+      "input": "let res=await tools.web__run({find:[{ref_id:\"https://arxiv.org/pdf/1109.0449\",pattern:\"spatial mixing\"},{ref_id:\"https://arxiv.org/pdf/1109.0449\",pattern:\"Theorem 1.1.1.\"}],response_length:\"short\"});text(res.slice(0,2500));text(res.slice(res.lastIndexOf(\"L102@\"),res.lastIndexOf(\"L102@\")+1000))",
+      "returned_utc": "2026-12-23T18:51:04.053Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:51:27.916Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1573",
+      "input": "await eval(load(\"r87\"))(\"grep -nE 'quantitatively|maximum-norm distance|[Oo]uter side|subannulus|Lipschitz|[Ff]acet|c_j|cut boundary' upper/upper.md\")",
+      "returned_utc": "2026-12-23T18:51:27.958Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:51:36.957Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1574",
+      "input": "await eval(load(\"ed87\"))(\"upper.md\",[[\"comparing even observables on growing boxes with their field-$h$ equilibrium expectations.\",\"comparing expectations of observables on growing boxes with their field-$h$ equilibrium values.\"]]);await eval(load(\"ed87\"))(\"log.md\",[[\"in the repeat.\\n## Upper\",\"in the repeat.\\n\\n## Upper\"],[\"corner-constrained colorings of a four-by-four square.\",String.raw`corner-constrained colorings of a four-by-four square.\n\n**Combined repeat audit.** Rechecked the lower proof including its signs, all-window comparison, randomization and exponent. Reviewed the upper proof from the same equilibrium input through the local limit, including the direction of both conditional comparisons, discrepancy of the discretized annuli, plane sections at facets, uniform concentration as the shell shrinks, path recovery, drift between restricted laws at neighboring domains, parameter order, independence and the orientation of directed interfaces. Compared the claimed range to the question and to the stronger quantitative result in the low-temperature range of Bodineau–Graham–Wouts. Repeated both finite checks with matching outputs. No outstanding issue was found in the internal review.`]])\nawait eval(load(\"r87\"))(\"cd upper && python3 -I -B check.py > ../repeat.out && diff -u results.txt ../repeat.out && python3 -I -B check_upper.py > ../repeat_upper.out && diff -u results_upper.txt ../repeat_upper.out && shasum -a 256 *\")",
+      "returned_utc": "2026-12-23T18:51:38.366Z",
+      "output": "ecb8716870473851a2b3edbaba779422b92349e57ebabb3445cb4cffde7ddb21  README.md\n810c9700b2d7532f363f67ee4c9595620a111b64cf5ed8dfec536931fe8a1423  check.py\n084c0b45f024021c3e65397f8694a3c1f9ed53cf520fbfdc42b48e660a8e9b30  check_upper.py\n3469ac6092688f95029fab27e8b306f29160e2b059800d8f8968bf115a5f847a  log.md\n5bccb98f5d2fdcd38576044c84e497857c2f526e4bfa8aca43382fcb963f3297  proof.md\n9c731662e4f0358576ccb7fd7f527f336703ea6bb1a8d8cb634fccd3c371879d  results.txt\na155ddb5e4261003685df2348fcab7150ee425c547838e4b8a85b07709f73a05  results_upper.txt\ncc248f2be3d9ecf38b96f3950791da10c50e5842bd0b757a7da74818454effaf  upper.md"
+    },
+    {
+      "time_utc": "2026-12-23T18:51:57.866Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1576",
+      "input": "text((await tools.web__run({search_query:[{q:\"exponential decay truncated correlations plus Ising discrete d>2 all below critical exponential mixing pure phase Raoufi Goswami\"}],response_length:\"short\"})).slice(0,2000))",
+      "returned_utc": "2026-12-23T18:51:59.126Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:53:28.463Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1578",
+      "input": "let res=await tools.web__run({find:[{ref_id:\"https://arxiv.org/pdf/1808.00439\",pattern:\"mixing\"},{ref_id:\"https://arxiv.org/pdf/1808.00439\",pattern:\"Theorem 1.2\"}],response_length:\"short\"});text(res.slice(0,3500))",
+      "returned_utc": "2026-12-23T18:53:29.874Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:54:06.186Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1580",
+      "input": "let res=await tools.web__run({find:[{ref_id:\"https://arxiv.org/pdf/1808.00439\",pattern:\"good box\"}],response_length:\"short\"});text(res.slice(0,4800))",
+      "returned_utc": "2026-12-23T18:54:07.412Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:55:23.459Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1582",
+      "input": "let res=await tools.web__run({open:[{ref_id:\"https://arxiv.org/pdf/1808.00439\",lineno:220}],response_length:\"short\"});text(res.slice(res.indexOf('L174'),res.indexOf('L267')));text(res.slice(res.indexOf('L90@'),res.indexOf('L114@')))",
+      "returned_utc": "2026-12-23T18:55:24.729Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:56:14.467Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1584",
+      "input": "await eval(load(\"r87\"))(\"mkdir -p expansion && ls -a expansion\")\nstore(\"ex87write\",load(\"up87write\").replace(\"/upper/\",\"/expansion/\"));store(\"ex87ed\",load(\"ed87\").replace(\"/upper/\",\"/expansion/\").replace('\"up87write\"','\"ex87write\"'))",
+      "returned_utc": "2026-12-23T18:56:14.537Z",
+      "output": ".\n.."
+    },
+    {
+      "time_utc": "2026-12-23T18:56:15.915Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2739",
+      "input": "await eval(load(\"sh\"))(`cd /work/ising87/upper; ls; cat README.md log.md upper.md check_upper.py results_upper.txt`,9000)",
+      "returned_utc": "2026-12-23T18:56:15.957Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:57:25.318Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1586",
+      "input": "await eval(load(\"ex87write\"))(\"expansion.md\",String.raw`\n# Expansion below the nucleation threshold\n\nWe use the model and notation of [the lower bound](proof.md). This note treats extension (c) of [PC-90687](https://github.com/OpenRSI-Foundation/physics-commons/issues/5330) in each $d\\ge3$. Fix $\\beta>\\beta_c$, a local function $f$ and $0<\\lambda<E_* /(d+1)$. Write $\\langle\\,\\cdot\\,\\rangle_-^{\\rm T}$ for joint cumulants in the zero-field minus state. For every integer $k\\ge0$ we obtain, at $t=\\exp(\\lambda/h^{d-1})$,\n$$\n \\mathbb E f(\\sigma^-_t)\n  = \\sum_{j=0}^k\\frac{(\\beta h/2)^j}{j!}\n      \\sum_{x_1,\\ldots,x_j\\in\\mathbb Z^d}\n          \\langle f,\\sigma_{x_1},\\ldots,\\sigma_{x_j}\\rangle_-^{\\rm T}\n        +O_{k,f}(h^{k+1}).                                      \\tag{A1}\n$$\nThe zeroth term is $\\mu_-(f)$. All coefficient sums converge absolutely.\n\nThe key is a comparison with a pure minus sample tilted only in a mesoscopic cube. First we control the probability of many long marked connections between two pure copies. Then we transfer such events from the restricted ensemble. In this transfer a **third** sample is used for the exchange, so the first pair's marks in the test region survive on the output pair. Excessive costs on the outer cut give an event of the original kind at a larger scale and higher density. To terminate the iteration we first establish estimates for fixed positive densities.\n\nWrite $\\Lambda_l=[-l,l]^d\\cap\\mathbb Z^d$, $n=\\lfloor1/h\\rfloor$, $N=n^{d-1}$, $\\alpha=(d-1)/d$, and\n$$\n      Z_D(s)=\\sum_{x\\in D}\\frac{s_x+m}{2m},\\qquad m=m^*.\n$$\nUse maximum-norm distances unless otherwise indicated. All constants in exponential bounds are positive and can decrease from line to line. Superpolynomially small means $O(n^{-B})$ for every fixed $B>0$.\n\n## 1. Pure copies and long connections\n\nWe use [Duminil-Copin, Goswami and Raoufi](https://arxiv.org/abs/1808.00439), abbreviated DGR, at their inverse temperature $\\beta/2$, so the FK-Ising parameter is $1-e^{-\\beta}>p_c$. Their Theorem 1.1 gives exponential decay of the pure-state spin covariance. We use also the following estimates.\n\n* The probability that a vertex is in a finite FK cluster reaching distance $l$ is at most $C e^{-cl}$, by DGR (1.10).\n* By DGR Proposition 1.5, uniformly over boundary conditions on a cube of radius $4l$, the law of the edges in the concentric cube of radius $l$ is within $C l^d\\exp[-c(\\log l)^{1+c}]$ in total variation of the infinite FK law there. Indeed use the ordered coupling of free and wired, bounding the probability of any difference by summing their single-edge probability differences. Every other boundary law and the infinite marginal are sandwiched by these two. This estimate also applies conditionally on the edges outside the larger cube by the FK spatial Markov property.\n* We use the good-box estimate DGR (3.1), in the form that except with probability $C e^{-cl}$ the FK cube $\\Lambda_l$ has a cluster meeting all faces and containing every open path of diameter at least $l$ inside the cube. This holds uniformly over exterior conditions at distance $2l$ from the center. Only paths of diameter at least $l$ are needed.\n\nColor the infinite FK cluster minus and each finite cluster by an independent fair spin. The resulting law is $\\mu_-$ by Edwards–Sokal. One can also obtain this construction as the limit of wired cubes colored minus at their boundary, using the first two estimates. Indeed couple the central edge sets as above. A fixed central site whose infinite-volume cluster is finite and contained well inside this region has the identical cluster in both samples. To compare a site in the infinite cluster one can use the ordered coupling with finite wired above infinite, in which the site is also wired in the finite cube. Consequently for spins in $\\Lambda_l$ the finite zero-field minus law with boundary pinned on $\\partial_{\\rm in}\\Lambda_{8l}$ agrees with $\\mu_-$ up to total variation error smaller than every inverse power of $l$.\n\nFor two independent $\\mu_-$ samples let $G$ be the disagreement graph of [§2 of the lower bound](proof.md#2-a-disagreement-graph) with independent edge uniforms. Then\n$$\n                  \\Pr_G(x\\longleftrightarrow y)\n                =\\tfrac12\\operatorname{Cov}_{\\mu_-}(\\sigma_x,\\sigma_y)\n                    \\quad(x\\ne y).                              \\tag{A2}\n$$\nIn a finite box with common minus boundary, conditional on the disagreement set, agreement spins and marks, the orientations of the components are independent fair signs. Take the expectation of the product of the spin differences at $x,y$. To pass to infinite volume first truncate connections at distance $L$ from $x$, then use nonpercolation from §2 of the lower bound to let $L$ increase. In particular a marked path from a specified point to distance $a$ has probability at most $C e^{-ca}$.\n\nFix a small $\\epsilon>0$. We will work with scales $n^\\epsilon/2\\le l\\le n$ and\n$$\n                a=\\lfloor n^\\gamma\\rfloor,\\qquad\n                        0<\\gamma<\\epsilon/(2d^2).\n$$\nFor any marked pair let $M_l$ count the sites of $\\Lambda_l$ with marked connections to distance at least $a$ from themselves. Paths can be tested locally up to the first such distance.\n\n**Pure estimates.** For all large $n$, on the indicated scales,\n$$\n \\begin{split}\n \\Pr_G(M_l\\ge u)&\\le e^{-c u^\\alpha}\n                       &&(n^\\epsilon/10\\le u\\le\\#\\Lambda_l),\\\\\n \\mu_-( Z_{\\Lambda_l}\\ge\\theta l^d)&\\le e^{-c_\\theta l^{d-1}}\n                       &&(\\text{each fixed }\\theta>0).             \\tag{A3}\n \\end{split}\n$$\n\n### 1.1. Large finite FK clusters\n\nWe first bound the number of sites in $\\Lambda_l$ within distance $a$ of a finite FK cluster of diameter at least $a$. The probability that this count is at least $u$, in the range of (A3) or with the lower endpoint multiplied by any fixed positive constant, is at most $e^{-c u^\\alpha}$.\n\nTile the lattice by cells of a fixed large integer side $b$ indexed by $\\mathbb Z^d$. Call a cell good if for every site $x$ of the cell the cube $\\Lambda_b(x)$ has the good-box property above. For any prescribed $j$ distinct cells, the probability they are all bad is bounded by\n$$\n                    (C b^d e^{-cb})^{j/C_d}.\n$$\nIndeed select a separated subfamily by residue classes so that the doubled boxes of one cell avoid the tests for all other selected cells. Use successive conditioning, the union bound and DGR (3.1). Good cubes at neighboring centers have their spanning clusters connected. A path spanning one cube in the direction of the shift contains a subpath in the overlap of diameter at least $2b-1$. Hence a finite cluster of diameter at least $a>4b$ can visit no cell of an infinite nearest-neighbor component of good cells. At any visited vertex the path to distance $b$ belongs to the spanning cluster if its cell is good.\n\nCollect the cells of all such finite clusters meeting $\\Lambda_{l+a}$. Add all good-cell components meeting this collection, which are finite by the preceding observation. The resulting finite set has a bad endpoint on every edge of its boundary in the cell lattice. For each nearest-neighbor component fill all finite complementary components and retain its external edge boundary. These boundaries are subsets of the original boundary, with distinct edges for different components. Each bounds a finite connected set with connected complement.\n\nWe spell out the counting. A boundary of $j$ edges as above is connected in the adjacency where two edges share a unit square. Otherwise the edges of a single adjacency component have even parity on every unit square and hence on every closed walk, by commuting coordinate steps and canceling backtracks. Their parity along paths from a fixed point would define a binary function constant on each of the two connected sides of the boundary, contradicting that only a proper nonempty subset of the boundary edges changes its value. Thus there are at most $C_d^j$ such boundaries containing a given edge, by a doubled tree traversal. Their filled sets have volume at most $C_d j^{1/\\alpha}$ by the lattice isoperimetric inequality (or apply ordinary isoperimetry to the union of unit cubes). Their diameters are at most $C_d j$ since every occupied coordinate layer has a boundary edge in a transverse direction. In particular $j\\ge c_b a$ since each component contains a collected cluster. Each has a point within $C_d(l+a+1)$ of zero in cell coordinates, so a first boundary edge has at most $C_d(l+a+j+1)^d$ choices.\n\nWrite $J$ for the total boundary size. Since each boundary edge has a bad endpoint and a cell has at most $2d$ incident edges, any specified family of distinct boundary edges has probability at most $2^J(C b^d e^{-cb})^{J/(2d C_d)}$ of satisfying this requirement. Counting ordered compositions of $J$, boundary shapes and first edges costs at most $C_d^J e^{o(J)}$, uniformly since each $j\\ge c_b a$ and $\\log n=o(a)$. Take $b$ large once and then $n$ sufficiently large. Thus the probability of a family of total size at least $J$ is at most $C e^{-cJ}$.\n\nThe count including the $a$-neighborhood is at most\n$$\n                         C_b (J^{1/\\alpha}+a^d J).\n$$\nIndeed the covered cells are in the filled sets, and a point outside them in the neighborhood must be near a boundary edge. Since $a^d=o(u^{1/d})$ on the stated range, a count at least $u$ forces $J\\ge c_b u^\\alpha$. This proves the claimed bound.\n\n### 1.2. Local tests\n\nIn the FK coloring temporarily color all clusters of diameter at least $a$ minus. This approximation is local. For a queried site explore to distance $a$, coloring minus if the cluster reaches that distance, and otherwise use the exact diameter of the explored cluster. Give smaller clusters independent fair signs, for instance by an independent site coin at the lexicographically first site. Use the same coins for the original coloring. A marked connection test to distance $a$ changes only within the neighborhoods bounded in §1.1, for one of the two copies. Its approximated version uses spins, FK edges and independent randomizations within distance $2a+1$. Its probability under the pure pair is at most $C e^{-ca}$ by (A2) and DGR (1.10), using a union bound over the tested sites.\n\nFor centers separated by $30a$, any specified $j$ approximated tests are simultaneously positive with probability at most $q_n^j$, where $q_n$ is smaller than every inverse power of $n$. Indeed the uniform conditional FK comparison at radii $3a,12a$ applies to both copies and the local randomizations are independent in disjoint neighborhoods. If at least $u/2$ tests are positive, there is a separated subset of at least $c u/a^d$ centers. Counting their positions costs at most $(C n^d)^j$ for $j$ such centers. Since $u/a^d\\gg u^\\alpha$, this proves the first estimate in (A3) together with §1.1.\n\nFor the spin sum, (1.10) gives mean of the approximated spin equal to $-m+o(1)$, and the same holds conditionally on the far exterior of its comparison box by the FK comparison. Split $\\Lambda_l$ into residue classes of spacing $30a$. Within a class, bounded differences from the successive conditional means satisfy the bounded-increment martingale inequality. A fixed positive deviation of the average in any class costs at most $C a^d e^{-c_\\theta(l/a)^d}$ after summing over the classes. The probability of a fixed positive fraction of changed sites is bounded by §1.1. This gives the second estimate of (A3).\n`)",
+      "returned_utc": "2026-12-23T18:57:25.341Z",
+      "output": "[no text returned]"
+    },
+    {
+      "time_utc": "2026-12-23T18:57:31.224Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1588",
+      "input": "text(await tools.clock__curr_time())",
+      "returned_utc": "2026-12-23T18:57:31.242Z",
+      "output": "{\"current_time\":\"2026-12-23 18:57:31 UTC\"}"
+    },
+    {
+      "time_utc": "2026-12-23T18:58:26.461Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1589",
+      "input": "await eval(load(\"ex87write\"))(\"expansion.md\",String.raw`\n## 2. Fixed-density estimates for the restricted ensemble\n\nUse the torus, randomized thresholds and measures $\\pi_u$ of [§7 of the lower bound](proof.md#7-from-stationary-exit-rates-to-local-relaxation). Denote the law averaged over the thresholds by $\\bar\\pi$. We write $u_j$ when referring to a particular threshold, reserving $u$ without subscript below for a count threshold. All stated local estimates hold around any given site, uniformly in its position relative to the cells. The cap parameter $R$ will be taken sufficiently large but fixed.\n\nWe record two direct consequences of the lower proof.\n\n1. For any fixed $\\eta>0$, any given complete cell $C_i$ satisfies\n$$\n                  \\bar\\pi\\big(z_i(\\sigma)\\ge\\eta\\big)\n                                       \\le e^{-c_\\eta N}.          \\tag{A4}\n$$\nThis holds for all sufficiently large $R$ depending on $\\eta$. In fact it holds with thresholds frozen. Recenter at $i$ and use this event in place of $H$ in §§4–6 of the lower bound. On this event at least $\\eta-\\delta$ in central charge is removed, with $\\delta=R^{-d-2}$, so the proof of simultaneous admissibility is unchanged. The first lower bound in (11) becomes $\\eta-o(1)$ since the whole cell is exchanged, while upper bounds still use $V+1/R$. Thus the positive coefficient in §6 multiplies $\\eta$ instead of $V-\\epsilon_R$, yielding (A4). If the event is impossible the estimate is immediate.\n2. There is a fixed $c_0>0$, which can be made smaller as needed, such that for any prescribed cube $D$ of radius at most $4c_0 n$, with probability at least $1-e^{-cN}$ under the joint law of thresholds and spins, **every** filling of $D$ is admissible. Indeed (A4) for a sufficiently small fixed $\\eta$ implies for each $j$ and all fixed threshold vectors that\n$$\n                        \\pi_u(W_j\\ge V/2)\\le e^{-cN}.\n$$\nFor this deduction one must avoid choosing $\\eta$ depending on $R$. Instead apply the very same proof of (A4) directly to $W_j\\ge V/2$, using central charge at least $V/2-\\epsilon_R$ and the corresponding first lower bound in (11). Here $\\epsilon_R$ is the summable tail in §5 of the lower bound. Changing the cube can increase $W_j$ by at most\n$$\n                  L_j=\\frac1{mn^d}\\sum_{x\\in D}w(j,i(x)),\n$$\nwhere $i(x)$ is the cell of $x$. We have $\\max_j L_j\\le V/4$ if $c_0$ is small enough, and $\\sum_j L_j\\le C_R$. Freeze the other thresholds. With $1/R<V/4$, the law at any value of $u_j$ is bounded above by twice that at $u_j=V+1/R$, by the last tail bound and conditioning. For each configuration the interval of $u_j$ with $u_j-L_j\\le W_j\\le u_j$ has length at most $L_j$ and requires $W_j\\ge V/2$. Integrating and summing gives the assertion.\n\nCall the second event safety in $D$. It depends only on the thresholds and the exterior spins. Given these variables on the safe event the entire interior has its ordinary field-$h$ Gibbs distribution. In particular any comparison by a local change inside $D$ that starts on this event may use the usual Gibbs weight ratios. The probability of failure of safety need be paid only once per comparison.\n\n### 2.1. Propagation to smaller cubes\n\nFor any fixed sufficiently small $\\theta>0$, for suitable $c_0>0$ and all sufficiently large $R$,\n$$\n        \\bar\\pi\\{Z_{\\Lambda_l}\\ge\\theta l^d\\}\\le e^{-c_\\theta l^{d-1}},\n           \\qquad n^\\epsilon/2\\le l\\le4c_0n.                     \\tag{A5}\n$$\nFirst take $c_0 n\\le l\\le4c_0n$ for any small fixed $c_0$. With probability at least $1-e^{-cN}$ each axis-parallel subbox of an intersected cell has excess at least $-\\eta n^d$, for any fixed $\\eta>0$. This follows from the volume-order residual argument (9) in the lower bound, using the $e^{O_R(N)}$ comparison before (9) without further conditioning. More explicitly, on a fixed grid of positive-volume subboxes we can discard all fixed deviations in any finite list of the identities at cost $e^{-c' n^d}$. A negative excess bounded away from zero in units of $n^d$ would yield a limiting translation-invariant Gibbs state of mean less than $-m$ by compactness, so is excluded by a finite list with fixed positive tolerances. Approximate arbitrary subboxes by a sufficiently fine fixed grid. By (A4) the complete cells also have excess below $\\eta n^d$ except with probability $e^{-cN}$. Decomposing each omitted part into boundedly many subboxes proves (A5) for these radii on choosing $\\eta$ small in terms of $\\theta,c_0$, and $R$ large thereafter.\n\nFor smaller $l$ write $H_l=\\{Z_{\\Lambda_l}\\ge\\theta l^d\\}$. It suffices to show\n$$\n       \\bar\\pi(H_l\\setminus H_{4l})\\le e^{-c_\\theta l^{d-1}}\n                 \\qquad (n^\\epsilon/2\\le l<c_0 n),                \\tag{A6}\n$$\nand sum over increasing radii by factors of four. We give the proof with explicit dependence of the choices on $\\theta$. Suppose (A6) fails, and pass to a sequence on which this event has probability $e^{-o(l^{d-1})}$. Impose safety in $\\Lambda_{4l}$ and condition on the resulting event, retaining probability $e^{-o(l^{d-1})}$. Draw $\\sigma$ from this conditioned law and independently draw $\\eta'$ from the zero-field law on $\\Lambda_{4l}$ with inner boundary fixed minus.\n\nUpon rescaling by $l$, the estimates (7) of the lower bound apply in $(-4,4)^d$. Indeed before the rare conditioning, and given the safe exterior, the law in the cube is ordinary Gibbs. The field and boundary comparison to the ordinary zero-field minus law with exterior fixed minus costs at most $e^{O(l^{d-1})}$ since $hl$ is bounded. Thus all fixed local residuals still concentrate at volume order, as before. In particular, with probability tending to one the first sample has $Z\\ge-o(l^d)$ on every rectangular subbox, and the second has $Z=o(l^d)$ there in absolute value. The local law of the first sample as viewed from a uniform point of $\\Lambda_{4l}$ is subsequentially a mixture of pure states with plus fraction at most $C_d\\theta$, since $H_{4l}$ fails. The joint local law is the product with the pure minus state in the second coordinate.\n\nMark disagreements. By §2 of the lower bound, for a sufficiently large **fixed** distance $a_0=a_0(\\theta)$ the expected number of sites connected to distance $a_0$ inside the cube is at most $C_d\\theta l^d$. Use the exchange of §5 of the lower bound at an integer radius between $2l$ and $3l$, with buffer $a_0$. By averaging there is a fixed radius at which, with probability at least $1/2$, the subbox estimates hold and the number of selected cut sites is at most $C_d'\\theta l^{d-1}$. Marks outside that cut can be forgotten. The exchange is allowed by safety and transfers at least $(\\theta-o(1))l^d$ excess to the minus sample. The log ratio of input to output weights is at most\n$$\n                         C(\\theta+c_0)l^{d-1},\n$$\nwhere the first term is from the crossing bonds and the second bounds the field change by $C h l^d$. The constant is independent of $\\theta,c_0,R$. The probability that the second sample has the transferred excess is at most $\\exp[-F(\\theta/2)^\\alpha l^{d-1}+o(l^{d-1})]$ by (2) of the lower bound. Summing the injective comparison in the original joint measure, as in (13) there, contradicts the assumed probability if first $\\theta$ is small enough and then $c_0$ is small enough. This proves (A6) and (A5). The safety estimate and the initial-scale application of (A4) allow $R$ to be fixed last.\n\n### 2.2. A fixed positive density of marked connections\n\nUse now the graph between $\\sigma$ at $\\bar\\pi$ and an independent $\\eta$ at $\\mu_-$, with the torus lifted locally. For any fixed $\\xi>0$, after the preceding choices with sufficiently small $\\theta$ and $R$ sufficiently large,\n$$\n      \\Pr(M_l\\ge\\xi l^d)\\le e^{-c_\\xi l^{d-1}}\n                 \\qquad(n^\\epsilon/2\\le l\\le c_0n).              \\tag{A7}\n$$\nIndeed, a contrary sequence with exceptional probability $e^{-o(l^{d-1})}$ can be restricted to safety and both spin excesses at most $\\theta l^d$ by (A3) and (A5). Empirical pair laws from such events limit to Gibbs laws for two uncoupled zero-field copies. To see this use (9) in the lower bound with cylinder tests involving both copies, resampling one spin at a time. Given both exteriors and safety, the laws before the rare conditioning are independent Gibbs laws, and removing the first field costs $e^{O(l^{d-1})}$. The volume-order bounds still apply, also for the difference between any fixed local mark statistic and its conditional mean using independent edge uniforms. Thus one may choose exceptional realizations with all empirical identities valid in the limit, then use compactness, as in the proof of (7).\n\nEach such pair Gibbs law dominates $\\mu_-\\otimes\\mu_-$ by comparison in finite cubes. Each mean exceeds $-m$ by at most $C\\theta$, so by the monotone coupling the probability of any spin discrepancy on a fixed set of $j$ sites is at most $Cj\\theta$. Choose first a fixed distance $a_1$ with pure connection probability below $\\xi/(4\\cdot3^d)$ and then $\\theta$ sufficiently small for this estimate on $\\Lambda_{a_1}$. Testing connection to $a_1$ with the same uniforms now contradicts the claimed density of connections to $a\\ge a_1$. This proves (A7).\n`,true)",
+      "returned_utc": "2026-12-23T18:58:26.718Z",
+      "output": "[no text returned]"
+    },
+    {
+      "time_utc": "2026-12-23T18:58:32.977Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1590",
+      "input": "text(load(\"ex87ed\"));await eval(load(\"ex87ed\"))(\"expansion.md\",[[\"Indeed (A4) for a sufficiently small fixed $\\\\eta$ implies for each $j$ and all fixed threshold vectors that\",\"Indeed for each $j$ and all fixed threshold vectors we have\"],[\"For this deduction one must avoid choosing $\\\\eta$ depending on $R$. Instead apply the very same proof of (A4) directly\", \"To obtain this without choosing $\\\\eta$ depending on $R$, apply the very same proof of (A4) directly\"],[\"## 2. Fixed-density\",\" \\n## 2. Fixed-density\"]])",
+      "returned_utc": "2026-12-23T18:58:33.039Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:59:45.226Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1593",
+      "input": "await eval(load(\"ex87write\"))(\"expansion.md\",String.raw`\n## 3. Sparse connections and a third sample\n\nTake $\\epsilon=1/(10d)$, $r=\\lceil n^\\epsilon\\rceil$ and $a$ as in §1. Let $P(l,u)$ denote the probability of $M_l\\ge u$ for the pair $\\sigma,\\eta$ of §2.2. We show that\n$$\n                         P(r,r/2)\\le e^{-c r^\\alpha}.              \\tag{A8}\n$$\n\nFor $r\\le l\\le4r^2$, $r/2\\le u\\le\\#\\Lambda_l$, and a fixed $A>1$, we claim\n$$\n P(l,u)\\le P(4l,Au)+e^{-c_0' N}\n       +C l\\exp\\{C A u/l+C h l^d-c u^\\alpha\\}.                    \\tag{A9}\n$$\nThe last $c$ is the constant in the pure estimate (A3). The constant $C$ is independent of the density cutoff in (A7). The safety estimate is valid here since $4r^2=o(n)$.\n\nTo prove this, draw independently a third sample $\\zeta$ with law $\\mu_-$. Keep the edge uniforms used to mark the original pair $\\sigma,\\eta$ unchanged. They are auxiliary independent variables. With **separate** uniforms mark disagreements between $\\sigma,\\zeta$. Unless the first term on the right of (A9) occurs for this latter graph, fewer than $Au$ sites in $\\Lambda_{4l}$ connect to distance $a$ there. For some integer radius $2l\\le j\\le3l$ at most $Au/l$ of these sites are on the inner vertex boundary of $\\Lambda_j$. Retain the second graph's marks internal to $\\Lambda_j$. Select all its disagreement components meeting $\\Lambda_{j-a}$ including isolates. At most $Au/l$ selected sites are on the cut. For each fixed $j$ this last test uses only retained marks. We can bound the original probability by summing these tests over all possible $j$, along with the first term and the probability of failure of safety in $\\Lambda_{4l}$.\n\nOn each of these events exchange $\\sigma$ and $\\zeta$ at the selected sites, with the original pair's uniforms and $\\eta$ untouched. As in (12) in the lower bound this is injective, and the log weight cost is at most $C Au/l+C h l^d$. Safety allows all changes of the first sample, and the conditional law of $\\zeta$ given its exterior uses zero field. The fully exchanged core contains $\\Lambda_{l+a}$. Therefore if the input $\\sigma,\\eta$ had $M_l\\ge u$, the output third sample paired with $\\eta$ has this property with the **original** uniforms. Sum out the retained marks of the exchange and drop all constraints on the output first sample. The probability remaining is bounded by the pure-pair estimate (A3). This proves (A9).\n\nSet $A=4^{2d}$. Fix $\\xi>0$ so small that $C A \\xi^{1/d}<c/2$ in (A9) and $\\xi<1/A$, and make the choices of §2 for this $\\xi$. Starting at $(r,r/2)$, replace $(l,u)$ by $(4l,Au)$ until $u/l^d\\ge\\xi$. The density multiplies by $4^d$ at each step, so the final radius is at most $4r^2$ and the threshold does not exceed $\\#\\Lambda_l$. Before stopping we have\n$$\n                 C A u/l=C A (u/l^d)^{1/d}u^\\alpha\n                               \\le(c/2)u^\\alpha,\\qquad\n                 h l^d=o(1).\n$$\nThe stopping probability is bounded by (A7). Summing (A9) over $O(\\log n)$ steps now proves (A8).\n\n## 4. Local comparison from both sides\n\nLet $\\nu_{r,h}$ be the infinite minus state tilted by the field in $\\Lambda_r$ only,\n$$\n     \\nu_{r,h}(ds)=\n       \\frac{\\exp[(\\beta h/2)\\sum_{x\\in\\Lambda_r}s_x]}\n            {\\mu_-(\\exp[(\\beta h/2)\\sum_{x\\in\\Lambda_r}\\sigma_x])}\n                       \\,\\mu_-(ds).\n$$\nIts density is bounded by $e^{C h r^d}=1+o(1)$. For every fixed support $S$,\n$$\n       \\big\\|\\bar\\pi|_S-\\nu_{r,h}|_S\\big\\|_{\\rm TV}\n                                         \\le e^{-c r^\\alpha}.      \\tag{A10}\n$$\nTo see this take independent samples and mark disagreements within $\\Lambda_r$. By (A8) and the density bound, the chance of any marked component meeting both $S$ and the inner vertex boundary of $\\Lambda_r$ is at most $2e^{-c r^\\alpha}$. Such a component would have at least $r/2$ vertices, each connecting to distance $a$, since $S$ is fixed. Exclude also failure of safety in $\\Lambda_r$. On the remainder exchange all disagreement components meeting $S$, including isolates. This event is invariant and the exchange preserves the weight exactly. The fields inside agree and no changed site touches the outside. This proves (A10).\n\nFor increasing local $f$, the true dynamics satisfies\n$$\n                  \\mathbb E f(\\sigma^-_t)\n                          \\le \\nu_{r,h}(f)+O_{B,f}(n^{-B})         \\tag{A11}\n$$\nfor every $B>0$. Indeed use the comparison with the stationary restricted process from §7 of the lower bound on the same torus, choosing $R$ large enough also for (15) there. The expected number of rejected rings is exponentially small in $N$ since the exponent $c$ in (15) exceeds $(d+1)\\lambda$. The periodic coupling error on a fixed support is exponentially small in $t$. The stationary sample averaged over the thresholds has law $\\bar\\pi$, so (A10) applies.\n\nFor a matching lower estimate evolve a finite cube $\\Lambda_{8r}$ with inner boundary fixed minus and field $h$ only in $\\Lambda_r$, zero elsewhere, from all minus. Attractiveness makes its expectation of $f$ a lower bound. It has equilibrated by $t$ up to an error smaller than any inverse power of $n$. For example, in each unit time interval the probability of exactly one ring at each free site with uniform below the minimum probability of resampling minus is at least $e^{-C r^d}$. This couples every initial condition to the same all-minus output. The stationary marginal on $\\Lambda_r$ is the zero-field finite minus marginal tilted exactly as above. By the finite-volume comparison in §1 its total variation distance from the infinite minus marginal before tilting is superpolynomially small in $r$. The bounded tilt keeps this property. Thus\n$$\n                  \\mathbb E f(\\sigma^-_t)\n                          =\\nu_{r,h}(f)+O_{B,f}(n^{-B})             \\tag{A12}\n$$\nfor every $B>0$. The conclusion extends by linearity to every local $f$, since the indicators of all spins plus on each subset of a finite support form a basis.\n\n## 5. Coefficients\n\nFor every fixed $j\\ge1$ the joint cumulant in (A1) is exponentially small in the largest distance of the $j$ sites from the fixed support, with constants allowed to depend on $j,f$. Here are details. DGR Theorem 1.1 and Lemma 1.2, by exhaustion and spin reversal, give exponentially small covariance across a gap between two groups of boundedly many sites, for all bounded functions on the groups. Expand each function in spin monomials. If the largest distance is $L$, there is a gap of at least $L/j$ between successive distances in the list starting with zero. This splits the variables into two nonempty groups at least that far apart. In the finite moment formula for the joint cumulant, replace each moment by the product of its two group moments. The error is exponentially small, and the resulting cumulant vanishes because it is the mixed derivative of the logarithm of a factorized moment generating function. This proves the claim and absolute summability, with exponentially small tails beyond $\\Lambda_r$.\n\nFor a scalar $v$ replace $h$ in the tilt by $v$ at fixed $r$. The $j$th derivative of the resulting expectation is $(\\beta/2)^j$ times the cumulant with $j$ copies of the spin sum, in the tilted state. This follows by adjoining a source for $f$ in the logarithm of the normalizer. By the finite moment formula the derivative is bounded by $C_{j,f}r^{dj}$ uniformly for real $v$. Taylor expand through order $J-1$, with $J>k+1$ sufficiently large that $J(1-d\\epsilon)>k+1$. The remainder is $O((h r^d)^J)=O(h^{k+1})$. At zero tilt the coefficients through that fixed order are bounded uniformly by the preceding summability, and the sums through order $k$ can be extended to the full lattice at superpolynomially small cost. Combining with (A12) proves (A1).\n`,true)\nawait eval(load(\"ex87ed\"))(\"expansion.md\",[[\" \\n## 2. Fixed-density\",\"\\n## 2. Fixed-density\"],[\"## 3. Sparse connections\",\"\\n## 3. Sparse connections\"]]);await eval(load(\"r87\"))(\"wc -lw expansion/expansion.md && shasum -a 256 expansion/expansion.md\")",
+      "returned_utc": "2026-12-23T18:59:45.374Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:59:55.552Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1596",
+      "input": "let res=await tools.web__run({search_query:[{q:\"Wulff droplets metastable relaxation kinetic Ising Schonmann Shlosman 97-272 expansion theorem asymptotic mp_arc\"}],response_length:\"short\"});text(res.slice(0,3200))",
+      "returned_utc": "2026-12-23T18:59:56.880Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T18:59:59.052Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1597",
+      "input": "let res=await tools.web__run({open:[{ref_id:\"turn1077search0\"}],response_length:\"short\"});text(res)",
+      "returned_utc": "2026-12-23T19:00:00.836Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T19:00:03.724Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1598",
+      "input": "let res=await tools.web__run({click:[{ref_id:\"turn1078view0\",id:6},{ref_id:\"turn1078view0\",id:1}],response_length:\"short\"});text(res.slice(0,900))",
+      "returned_utc": "2026-12-23T19:00:05.316Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T19:00:08.337Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1599",
+      "input": "let res=await tools.web__run({find:[{ref_id:\"https://ems.press/content/book-chapter-files/27232\",pattern:\"expansion\"}],response_length:\"short\"});text(res.slice(-5500))",
+      "returned_utc": "2026-12-23T19:00:10.032Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T19:00:19.616Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1600",
+      "input": "let res=await tools.web__run({search_query:[{q:\"GHS inequality nonnegative arbitrary fields Ising third derivative correlation finite graph statement pdf arxiv\"}],response_length:\"short\"});text(res.slice(0,3200))",
+      "returned_utc": "2026-12-23T19:00:21.117Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T19:00:29.381Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1601",
+      "input": "let res=await tools.web__run({find:[{ref_id:\"https://arxiv.org/pdf/1205.6610\",pattern:\"GHS inequality\"}],response_length:\"short\"});let i=res.indexOf(\"Theorem 3.6\");text(res.slice(i,i+1600))",
+      "returned_utc": "2026-12-23T19:00:30.648Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T19:00:48.643Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1602",
+      "input": "let r=String.raw;await eval(load(\"ex87ed\"))(\"expansion.md\",[\n[\"The zeroth term is $\\\\mu_-(f)$. All coefficient sums converge absolutely.\",r`The zeroth term is $\\mu_-(f)$. All coefficient sums converge absolutely. The coefficient of $h^j$ also equals the $j$th left field derivative of the equilibrium expectation at zero divided by $j!$, matching the form of the two-dimensional result of [Schonmann and Shlosman](https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=97-272) as presented in [Schonmann, Theorem 2(i)](https://ems.press/content/book-chapter-files/27232).`],\n[\"Here are details. DGR Theorem 1.1 and Lemma 1.2, by exhaustion and spin reversal, give exponentially small covariance across a gap between two groups of boundedly many sites, for all bounded functions on the groups. Expand each function in spin monomials.\",r`We prove this uniformly also for finite cubes pinned minus at any field $v\\le0$.\n\nIndeed their two-spin covariance is bounded above by the infinite pure zero-field covariance. Reverse all spins and start in a larger box with plus boundary at zero field. Increase the field on the smaller box to $-v$ and force its boundary plus by sending the field there to infinity. The covariance of two spins cannot increase under this operation by the [Griffiths–Hurst–Sherman inequality, e.g. Theorem 3.6 here](https://arxiv.org/abs/1205.6610), since the derivative with respect to each added field is a nonnegative multiple of a third cumulant. Then exhaust with the larger box. Exponential decay follows from DGR Theorem 1.1.\n\nThis gives exponentially small covariance across a gap between two groups of boundedly many sites, for all bounded functions on the groups. Indeed for any such function $g$ on a set $I$, the linear function $L_g=\\|g\\|_\\infty\\sum_{x\\in I}\\sigma_x$ makes both $L_g\\pm g$ increasing. Apply positive association to $L_g\\pm g$ and $L_w\\pm w$ for the two functions, adding the two equal-sign or the two opposite-sign inequalities. This bounds the absolute covariance by that of $L_g,L_w$.\n\n`],\n[\"\\n\\n If the largest distance\",\"\\n\\nIf the largest distance\"],\n[\"For a scalar $v$ replace $h$ in the tilt\",r`In a finite cube with minus boundary the $j$th derivative of the expectation of $f$ in the uniform field $v$ is $(\\beta/2)^j$ times the cumulant with $j$ copies of the spin sum over the free sites, by adjoining a source for $f$ in the logarithm of the normalizer. On each compact field interval ending at zero the preceding bounds give uniform bounds on every such derivative. The derivatives converge pointwise by local convergence and uniform summability, and uniformly by the next derivative bound. Thus the equilibrium expectation with the minus choice at zero is smooth up to zero from the left, with the derivatives stated in (A1).\n\nFor a scalar $v$ replace $h$ in the tilt`],\n[\"This follows by adjoining a source for $f$ in the logarithm of the normalizer. By the finite moment formula\",\"By the finite moment formula\"]\n])\nawait eval(load(\"r87\"))(\"tail -n 21 expansion/expansion.md && grep -n '[[:space:]]$' expansion/expansion.md\")",
+      "returned_utc": "2026-12-23T19:00:48.722Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T19:00:54.758Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1604",
+      "input": "await eval(load(\"r87\"))(\"shasum -a 256 expansion/expansion.md && grep '^##' expansion/expansion.md\")",
+      "returned_utc": "2026-12-23T19:00:54.813Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T19:01:21.974Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1605",
+      "input": "await eval(load(\"ex87write\"))(\"check_expansion.py\",String.raw`\n\"\"\"Exact finite checks of (A2), the third sample and the coefficient signs.\n\nUse the square below at beta = 2 log(2), with two minus neighbors outside at\neach vertex. In the coefficient test the formal variable is beta*h/2.\n\n    0 -- 1\n    |    |\n    2 -- 3\n\"\"\"\nfrom fractions import Fraction as Q\nfrom itertools import product\n\n\ndef require(test):\n    if not test:\n        raise ArithmeticError(\"check failed\")\n\n\nsites = range(4)\nedges = ((0, 1), (2, 3), (0, 2), (1, 3))\ncore = {0, 1}\nsamples = list(product((-1, 1), repeat=4))\n\n\ndef weight(s):\n    return Q(2)**(sum(s[i]*s[j] for i, j in edges)-2*sum(s))\n\n\ndef allowed(s, t, e):\n    i, j = e\n    return s[i] != t[i] and s[j] != t[j] and s[i] == s[j]\n\n\ndef marked_weight(s, t, marks):\n    eligible = {e for e in edges if allowed(s, t, e)}\n    require(marks <= eligible)\n    return weight(s)*weight(t)*Q(15**len(marks), 16**len(eligible))\n\n\ndef connected(marks, seed):\n    while True:\n        enlarged = seed | {v for e in marks if seed.intersection(e) for v in e}\n        if enlarged == seed:\n            return seed\n        seed = enlarged\n\n\ndef exchange(s, t, chosen):\n    return tuple(t[i] if i in chosen else s[i] for i in sites)\n\n\ndef check_graph():\n    # The independent uniforms on the observed core are represented by a bit.\n    total = observed = 0\n    pair = {(i, j): Q(0) for i in sites for j in sites if i < j}\n    for s, z in product(samples, repeat=2):\n        eligible = [e for e in edges if allowed(s, z, e)]\n        for bits in product((False, True), repeat=len(eligible)):\n            marks = {e for e, bit in zip(eligible, bits) if bit}\n            p = marked_weight(s, z, marks)\n            total += p\n            for i, j in pair:\n                if j in connected(marks, {i}):\n                    pair[i, j] += p\n            seed = {i for i in core if s[i] != z[i]}\n            chosen = connected(marks, seed)\n            x, y = exchange(s, z, chosen), exchange(z, s, chosen)\n            require(marked_weight(x, y, marks) == p)\n            require(exchange(x, y, chosen) == s and exchange(y, x, chosen) == z)\n            for t, bit in product(samples, (False, True)):\n                require((bit and allowed(s, t, edges[0])) == (bit and allowed(y, t, edges[0])))\n                observed += 1\n    norm = sum(weight(s) for s in samples)\n    require(total == norm**2)\n    for (i, j), mass in pair.items():\n        first = sum(weight(s)*s[i] for s in samples)\n        second = sum(weight(s)*s[j] for s in samples)\n        joint = sum(weight(s)*s[i]*s[j] for s in samples)\n        require(2*mass == norm*joint-first*second)\n    print(\"Pair covariances and third-sample comparisons:\", len(pair), observed)\n\n\ndef check_derivatives():\n    norm = sum(weight(s) for s in samples)\n    magnet = sum(weight(s)*s[0] for s in samples)/norm\n    # Differentiate the rational function of y=exp(beta*h/2) at y=1.\n    z1 = sum(weight(s)*sum(s) for s in samples)/norm\n    z2 = sum(weight(s)*sum(s)*(sum(s)-1) for s in samples)/norm\n    w1 = sum(weight(s)*s[0]*sum(s) for s in samples)/norm\n    w2 = sum(weight(s)*s[0]*sum(s)*(sum(s)-1) for s in samples)/norm\n    first = w1-magnet*z1\n    second = first+w2-magnet*z2-2*first*z1\n    cumulant2 = sum(weight(s)*(s[0]-magnet)*(sum(s)-z1) for s in samples)/norm\n    cumulant3 = sum(weight(s)*(s[0]-magnet)*(sum(s)-z1)**2 for s in samples)/norm\n    require(first == cumulant2 > 0 and second == cumulant3 > 0)\n    print(\"First and second derivatives in beta*h/2:\", first, second)\n\n\nif __name__ == \"__main__\":\n    check_graph()\n    check_derivatives()\n`);await eval(load(\"r87\"))(\"cd expansion && python3 -I -B check_expansion.py | tee results_expansion.txt && shasum -a 256 *\")",
+      "returned_utc": "2026-12-23T19:01:22.101Z",
+      "output": "Pair covariances and third-sample comparisons: 6 13888\nFirst and second derivatives in beta*h/2: 87911956/4439690161 14686635119640/295820995117591\n950e5a0d39dac6fbaf96b5c1ba9b198a6db8b9c85ee45658e8587e165ed4dfac  check_expansion.py\n8146de53bb71a8a157582c796699d39a2f7016e05d5ad55148496423febb2639  expansion.md\n5522b4582f3200f3c1e2772c616941a307594788ee0b2d99fed90d4437b0625b  results_expansion.txt"
+    },
+    {
+      "time_utc": "2026-12-23T19:02:16.491Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1607",
+      "input": "await eval(load(\"r87\"))(\"cat expansion/expansion.md | sed -n '1,110p'\")",
+      "returned_utc": "2026-12-23T19:02:16.528Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T19:02:20.401Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1608",
+      "input": "await eval(load(\"r87\"))(\"sed -n '110,205p' expansion/expansion.md\")",
+      "returned_utc": "2026-12-23T19:02:20.423Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T19:02:27.474Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1609",
+      "input": "await eval(load(\"r87\"))(\"ls upper && ls expansion && ls -d */ && shasum -a 256 upper/*\")",
+      "returned_utc": "2026-12-23T19:02:27.531Z",
+      "output": "README.md\ncheck.py\ncheck_upper.py\nlog.md\nproof.md\nresults.txt\nresults_upper.txt\nupper.md\ncheck_expansion.py\nexpansion.md\nresults_expansion.txt\nexpansion/\nsolution/\nupper/\necb8716870473851a2b3edbaba779422b92349e57ebabb3445cb4cffde7ddb21  upper/README.md\n810c9700b2d7532f363f67ee4c9595620a111b64cf5ed8dfec536931fe8a1423  upper/check.py\n084c0b45f024021c3e65397f8694a3c1f9ed53cf520fbfdc42b48e660a8e9b30  upper/check_upper.py\n3469ac6092688f95029fab27e8b306f29160e2b059800d8f8968bf115a5f847a  upper/log.md\n5bccb98f5d2fdcd38576044c84e497857c2f526e4bfa8aca43382fcb963f3297  upper/proof.md\n9c731662e4f0358576ccb7fd7f527f336703ea6bb1a8d8cb634fccd3c371879d  upper/results.txt\na155ddb5e4261003685df2348fcab7150ee425c547838e4b8a85b07709f73a05  upper/results_upper.txt\ncc248f2be3d9ecf38b96f3950791da10c50e5842bd0b757a7da74818454effaf  upper/upper.md"
+    },
+    {
+      "time_utc": "2026-12-23T19:02:30.403Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1610",
+      "input": "await eval(load(\"bhcmd\"))(\"if [ -d problems/PC-90687 ]; then ls problems/PC-90687 && shasum -a 256 problems/PC-90687/*; fi\")",
+      "returned_utc": "2026-12-23T19:02:30.464Z",
+      "output": "LICENSE.md\nLICENSES\nREADME.md\ncheck.py\ncheck_upper.py\nlog.md\nproof.md\nresults.txt\nresults_upper.txt\nupper.md\na1ba0e62d3a9d59f86ce3c018e620d7973cd2853c5e564e67a9ce3e2049f9c14  problems/PC-90687/LICENSE.md\nshasum: problems/PC-90687/LICENSES: Is a directory\necb8716870473851a2b3edbaba779422b92349e57ebabb3445cb4cffde7ddb21  problems/PC-90687/README.md\n810c9700b2d7532f363f67ee4c9595620a111b64cf5ed8dfec536931fe8a1423  problems/PC-90687/check.py\n084c0b45f024021c3e65397f8694a3c1f9ed53cf520fbfdc42b48e660a8e9b30  problems/PC-90687/check_upper.py\n3469ac6092688f95029fab27e8b306f29160e2b059800d8f8968bf115a5f847a  problems/PC-90687/log.md\n5bccb98f5d2fdcd38576044c84e497857c2f526e4bfa8aca43382fcb963f3297  problems/PC-90687/proof.md\n9c731662e4f0358576ccb7fd7f527f336703ea6bb1a8d8cb634fccd3c371879d  problems/PC-90687/results.txt\na155ddb5e4261003685df2348fcab7150ee425c547838e4b8a85b07709f73a05  problems/PC-90687/results_upper.txt\ncc248f2be3d9ecf38b96f3950791da10c50e5842bd0b757a7da74818454effaf  problems/PC-90687/upper.md"
+    },
+    {
+      "time_utc": "2026-12-23T19:02:56.377Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1611",
+      "input": "await eval(load(\"r87\"))(\"cp upper/{check.py,check_upper.py,proof.md,upper.md,README.md,log.md,results.txt,results_upper.txt} expansion/\")\nlet r=String.raw;await eval(load(\"ex87ed\"))(\"README.md\",[\n[\"main task and extensions (a) and (b)\",\"main task and extensions (a), (b) and (c)\"],\n[\"We make no claim at equality or about the asymptotic expansion in powers of $h$ in extension (c).\",r`We make no claim at equality.\n\nFor every fixed positive $\\lambda$ strictly below this threshold at $t=\\exp(\\lambda/h^{d-1})$, the [small-field expansion](expansion.md) gives, for any local $f$ and any nonnegative integer $k$,\n$$\n  \\mathbb E f(\\sigma^-_t)\n     = \\sum_{j=0}^k \\frac{h^j}{j!}\n       \\left.\\frac{d^j}{dv^j}\\mu_v(f)\\right|_{v=0^-}\n       + O_{k,f}(h^{k+1}).\n$$\nHere $\\mu_v$ denotes equilibrium at field $v<0$, and the constant term is $\\mu_-(f)$. This is an asymptotic expansion with no assumption that the series converges.`],\n[\"## Reproduction and scope of checks\",r`For extension (c) we compare the stationary restricted law locally to $\\mu_-$ tilted by the field in a smaller cube. A third replica allows us to transfer tests of marked connections without changing the uniforms defining those tests. This uses the exponential decay and FK-Ising estimates in [Duminil-Copin, Goswami and Raoufi](https://arxiv.org/abs/1808.00439). We obtain both an explicit cumulant formula and the form in terms of left derivatives at zero, as in the two-dimensional result of [Schonmann and Shlosman](https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=97-272).\n\n## Reproduction and scope of checks`],\n[\"supplementary [lower](check.py) and [upper](check_upper.py) finite checks\",\"supplementary [lower](check.py), [upper](check_upper.py) and [expansion](check_expansion.py) finite checks\"],\n[\"diff -u results_upper.txt check_upper.out\",\"diff -u results_upper.txt check_upper.out\\npython3 -I -B check_expansion.py > check_expansion.out\\ndiff -u results_expansion.txt check_expansion.out\"],\n[\"All limiting conclusions rely\",\"The [expansion output](results_expansion.txt) checks the marked connection identity, the third-copy comparison on a square and the first two derivatives in the scaled field. All limiting conclusions rely\"]\n]);await eval(load(\"ex87ed\"))(\"log.md\",[\n[\"No outstanding issue was found in the internal review.\",r`No outstanding issue was found in the internal review.\n\n## Small-field expansion\n\n**Question.** Checked the form of the two-dimensional expansion in [Schonmann, Theorem 2(i)](https://ems.press/content/book-chapter-files/27232) and the [Schonmann–Shlosman abstract](https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=97-272). For the stated heat bath from all minus, we need errors smaller than any prescribed power of the field before identifying coefficients. The lower-bound argument alone controls the zeroth order. A field restricted to a small cube in the infinite minus state gives a candidate local comparison measure.\n\n**Transfer.** Marked connections with high local density can be ruled out by the static comparison at successively smaller scales. A single sparse path is more difficult. Swapping the pair tested for a path could erase the evidence of the path. Exchange with a third sample instead and keep the first graph's uniforms fixed. This transfers the event to independent pure copies, unless the second graph used for the exchange has an excessive number of long connections. That event triggers the same comparison at a larger radius and higher density, up to the fixed-density estimates.\n\n**Pure copies.** Checked [Duminil-Copin–Goswami–Raoufi](https://arxiv.org/abs/1808.00439), especially Theorem 1.1, (1.10), Proposition 1.5 and (3.1). A tail bound for many long marked connections uses a local approximation to the coloring of FK clusters. Large finite clusters can spoil the approximation. Count the external boundaries surrounding them, paying for bad cells and allowing an extra neighborhood of the tested radius.\n\n**Coefficients.** A field tilt in a small cube also gives a lower comparison by finite-volume dynamics at a field supported on that cube. Cumulant estimates identify the coefficients of the tilt. Checked the nonuniform-field version of the Griffiths–Hurst–Sherman inequality in [Camia–Garban–Newman, Theorem 3.6](https://arxiv.org/abs/1205.6610) to get the same coefficients as the one-sided derivatives through negative fields. This argument uses only the pure-state two-point estimate from Duminil-Copin–Goswami–Raoufi for the covariance step.`]\n]);await eval(load(\"r87\"))(\"cd expansion && for name in '' _upper _expansion; do python3 -I -B check${name}.py > ../check${name}.out && diff -u results${name}.txt ../check${name}.out; done && shasum -a 256 *\")",
+      "returned_utc": "2026-12-23T19:02:57.861Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T19:03:12.751Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1614",
+      "input": "let res=await tools.mcp__codex_apps__github_search_issues({query:'repo:OpenRSI-Foundation/physics-commons \"PC-90687\"',topn:10});text(res.structuredContent?.issues?.map(x=>[x.title,x.number,x.html_url])??res.content?.slice(0,1))",
+      "returned_utc": "2026-12-23T19:03:13.554Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T19:03:29.601Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1615",
+      "input": "await eval(load(\"r87\"))(\"cat expansion/README.md && tail -n 16 expansion/log.md\")",
+      "returned_utc": "2026-12-23T19:03:29.647Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T19:03:40.225Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2786",
+      "input": "let a=await tools.web__run({find:[{ref_id:'https://arxiv.org/pdf/1808.00439',pattern:'Proposition 1.5'},{ref_id:'https://arxiv.org/pdf/1808.00439',pattern:'(3.1)'},{ref_id:'https://arxiv.org/pdf/1205.6610',pattern:'Theorem 3.6'}],response_length:\"medium\"});text(a.slice(0,5100));text(a.slice(-1800))",
+      "returned_utc": "2026-12-23T19:03:41.841Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T19:03:42.176Z",
+      "speaker": "rods",
+      "event": "exec",
+      "ref": "rods.1616",
+      "input": "let r=String.raw;await eval(load(\"ex87ed\"))(\"log.md\",[\n[\"Swapping the pair tested for a path could erase the evidence of the path. Exchange with a third sample instead and keep the first graph's uniforms fixed.\",\"An exchange within the tested pair still leaves one of the tested samples subject to the caps. Exchange with a third sample and keep the first graph's uniforms fixed.\"],\n[\"for the covariance step.\",r`for the covariance step.\n\n**Final repeat audit.** Revisited all three arguments together, including the uses of the lower proof with a single cell, half a cap and random heights. Checked the connectivity count for external FK boundaries, all scales of the density argument, the law of each pair before and after the third-copy exchange, and both stochastic comparisons. Rechecked the negative-field derivative argument after replacing the monomial covariance citation with the direct positive-association argument. The three README comparisons passed again with Python 3.9.6. In particular all six off-diagonal covariance identities, 13,888 third-copy comparisons and the two derivative calculations passed on the finite square. No remaining issue was found in the internal audit.`]\n]);await eval(load(\"r87\"))(\"cd expansion && for name in '' _upper _expansion; do python3 -I -B check${name}.py > ../check${name}.out && diff -u results${name}.txt ../check${name}.out || exit 1; done && shasum -a 256 log.md\")",
+      "returned_utc": "2026-12-23T19:03:43.639Z",
+      "output": "72c752d15b9e983d733dbdb0fc84e94cc32e46e37f201e471a880994c9ae2c0d  log.md"
+    },
+    {
+      "time_utc": "2026-12-23T19:03:47.818Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2787",
+      "input": "await eval(load(\"s\"))(`python3 - <<'PY'\nimport json\nd=json.load(open(\"contributions-1744.json\"))\nprint(list(d)[:25])\nfor a in d:\n if type(d[a])==dict and a!=\"solutions\":\n  print(a,list(d[a])[:2],list(next(iter(d[a].values())))[:10])\nPY`,320)\nawait eval(load('sh'))(`tail -8 /work/ising87/expansion/expansion.md; grep -nE 'mixture|Gibbs states' problems/PC-90687/proof.md | head -6; grep -E '^#|^The|^This' /work/ising87/expansion/README.md | tail -9`,1300)",
+      "returned_utc": "2026-12-23T19:03:47.947Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T19:03:59.229Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.2788",
+      "input": "store(\"avail\",`async(a,b)=>await eval(load(\"sh\"))(\\`python3 - <<'PY'\nimport os,json\nd=json.load(open('\\${load(\"spec\")}/contributions-1744.json'))\nfor i,p in d['problems'].items():\n n=int(p['id'].split('-')[-1])\n if \\${a}<=n<=\\${b} and not os.path.isdir('problems/PC-'+str(n)):\n  print(n,', '.join(k for k,v in d['solutions'].items() if v['problem']==p['id']),p['title'][:115])\nPY\\`,1800)`)\nawait eval(load(\"avail\"))(90631,90697)\nawait eval(load('sh'))(`cd problems/PC-90687; d=/work/ising87/expansion\nfor f in proof.md check.py results.txt upper.md check_upper.py results_upper.txt; do cmp $f \"$d/$f\" || exit; done\ncp \"$d\"/{README.md,expansion.md,check_expansion.py,results_expansion.txt,log.md} .\ncat results_expansion.txt; head -25 README.md; tail -2 log.md; date`,900)",
+      "returned_utc": "2026-12-23T19:03:59.594Z",
+      "output": "[output omitted]"
+    }
+  ]
+}
